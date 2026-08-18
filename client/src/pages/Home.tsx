@@ -5,6 +5,24 @@ import { ArrowDownRight } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { Link } from "wouter";
 
+const rituals = [
+  { number: "I", title: "Le réveil", text: "Des pièces douces pour ouvrir les volets lentement et conserver la beauté du matin près de soi." },
+  { number: "II", title: "Après le bain", text: "Le moment où le confort devient un geste de soin : une peau chaude, un peignoir, une lumière poudrée." },
+  { number: "III", title: "Le soir", text: "Une silhouette qui accompagne les pages lues trop tard, les fleurs près du lit et le temps retrouvé." },
+];
+
+function SwanSeal() {
+  return (
+    <svg viewBox="0 0 160 190" className="h-44 w-36 text-[#7A263A] sm:h-56 sm:w-44" fill="none" aria-hidden="true">
+      <ellipse cx="80" cy="95" rx="70" ry="87" stroke="currentColor" strokeWidth="1.2" />
+      <ellipse cx="80" cy="95" rx="63" ry="80" stroke="currentColor" strokeWidth="0.65" opacity="0.8" />
+      <path d="M94 140c-27 1-43-11-43-30 0-18 12-28 27-32 8-2 13-9 12-18-1-9-8-15-8-26 0-12 8-22 18-22 9 0 15 7 15 16 0 9-5 15-12 17 9 7 15 17 15 30 0 18-11 30-23 37 14 2 24 10 29 22-10 5-19 7-30 6Z" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M97 46c-5 1-8 5-10 9M79 84c14 0 25 11 25 26 0 11-6 20-15 24M63 118c12-8 28-7 39 3M50 149c9 7 19 10 31 10" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" />
+      <circle cx="101" cy="29" r="1.6" fill="currentColor" />
+    </svg>
+  );
+}
+
 export default function Home() {
   const [email, setEmail] = useState("");
   const [feedback, setFeedback] = useState("");
@@ -25,6 +43,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#FAF7EA] text-[#6A4C59] selection:bg-[#FFD7DB]">
       <SiteHeader />
+
       <section className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1fr_0.85fr] lg:py-20">
         <div className="order-2 max-w-2xl lg:order-1">
           <p className="text-[0.62rem] tracking-[0.2em] text-[#7A263A]">MAISON DE LOUNGEWEAR</p>
@@ -39,6 +58,63 @@ export default function Home() {
           <div className="relative aspect-[4/5] w-[min(78vw,380px)] bg-[#FFD7DB]/42 p-4 sm:p-6">
             <img src="/manus-storage/emelys-brand-logo_477abab0.jpg" alt="Logo ÉMÉLYS, monogramme et signature de la maison" className="h-full w-full object-contain" />
             <span className="absolute bottom-4 left-4 bg-[#FAF7EA] px-2.5 py-1.5 text-[0.55rem] tracking-[0.16em] text-[#7A263A]">LANCEMENT 2027</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-[#7A263A]/15 px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[0.78fr_1.22fr] md:gap-20">
+          <div><p className="text-[0.62rem] tracking-[0.2em] text-[#7A263A]">LA MAISON</p><p className="mt-4 font-brand text-5xl text-[#7A263A]">ÉMÉLYS</p></div>
+          <div>
+            <h2 className="font-display text-[clamp(2.8rem,6vw,5.6rem)] leading-[0.88] tracking-[-0.05em]">La beauté intime d’une femme n’a rien à prouver.</h2>
+            <div className="mt-8 grid gap-6 border-t border-[#7A263A]/18 pt-6 sm:grid-cols-3">
+              <p className="text-sm leading-6 text-[#6A4C59]/76"><span className="mb-2 block font-display text-2xl text-[#7A263A]">Un geste</span>De la matière sur la peau à la dernière lumière du soir, chaque détail est une attention.</p>
+              <p className="text-sm leading-6 text-[#6A4C59]/76"><span className="mb-2 block font-display text-2xl text-[#7A263A]">Une allure</span>Le glamour français, le ballet, le boudoir et les années 80–2000, avec douceur et retenue.</p>
+              <p className="text-sm leading-6 text-[#6A4C59]/76"><span className="mb-2 block font-display text-2xl text-[#7A263A]">Un choix</span>S’habiller pour se plaire. Rester tendre sans se rendre plus petite.</p>
+            </div>
+            <Link href="/a-propos" className="mt-8 inline-flex border-b border-[#7A263A] pb-1 text-[0.64rem] tracking-[0.12em] text-[#7A263A]">LIRE À PROPOS D’ÉMÉLYS</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-[#7A263A]/15 bg-[#FFD7DB]/25 px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[0.65fr_1.35fr] md:gap-20">
+          <div className="justify-self-center text-center"><SwanSeal /><p className="-mt-3 font-brand text-4xl text-[#7A263A]">le cygne</p></div>
+          <div>
+            <p className="text-[0.62rem] tracking-[0.2em] text-[#7A263A]">LE SCEAU DE LA MAISON</p>
+            <h2 className="mt-5 font-display text-[clamp(3rem,6vw,6rem)] leading-[0.82] tracking-[-0.055em]">Grâce, lenteur,<br /><em className="font-normal">présence.</em></h2>
+            <p className="mt-6 max-w-xl font-display text-2xl leading-tight">Le cygne est la signature silencieuse d’ÉMÉLYS : une féminité souveraine, calme et entièrement à sa place.</p>
+            <p className="mt-5 max-w-xl text-sm leading-6 text-[#6A4C59]/75">Il apparaît comme un cachet délicat, posé sur les confidences de la maison et les attentions destinées à celles qui nous suivent dès le premier jour.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-[0.62rem] tracking-[0.2em] text-[#7A263A]">LES RITUELS ÉMÉLYS</p>
+          <h2 className="mt-5 max-w-2xl font-display text-[clamp(3rem,6vw,5.8rem)] leading-[0.84] tracking-[-0.055em]">Porter le temps autrement.</h2>
+          <div className="mt-12 divide-y divide-[#7A263A]/18 border-y border-[#7A263A]/18">
+            {rituals.map((ritual) => (
+              <article key={ritual.number} className="grid gap-4 py-7 sm:grid-cols-[60px_1fr_1.1fr] sm:items-baseline sm:gap-8">
+                <p className="font-display text-2xl text-[#7A263A]">{ritual.number}</p><h3 className="font-display text-4xl leading-none sm:text-5xl">{ritual.title}</h3><p className="max-w-md text-sm leading-6 text-[#6A4C59]/74">{ritual.text}</p>
+              </article>
+            ))}
+          </div>
+          <Link href="/inspiration" className="mt-8 inline-flex border-b border-[#7A263A] pb-1 text-[0.64rem] tracking-[0.12em] text-[#7A263A]">VOIR LES MATIÈRES</Link>
+        </div>
+      </section>
+
+      <section className="bg-[#7A263A] px-5 py-16 text-[#FAF7EA] sm:px-8 sm:py-24">
+        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.12fr_0.88fr] md:items-end">
+          <div><p className="text-[0.62rem] tracking-[0.2em] text-[#FFD7DB]">LANCEMENT 2027</p><h2 className="mt-5 font-display text-[clamp(3.4rem,7vw,7rem)] leading-[0.78] tracking-[-0.06em]">La première collection se prépare en silence.</h2></div>
+          <div className="border-l border-[#FFD7DB]/50 pl-5 sm:pl-7"><p className="font-display text-2xl leading-tight">Des pièces élégantes, enveloppantes et pensées pour soi.</p><p className="mt-5 text-sm leading-6 text-[#FAF7EA]/75">Une étude du confort, de la fluidité et des détails qui transforment les heures ordinaires en rituels. Les premières confidences seront réservées à la liste de la maison.</p></div>
+        </div>
+      </section>
+
+      <section className="border-b border-[#7A263A]/15 px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-6xl"><p className="text-[0.62rem] tracking-[0.2em] text-[#7A263A]">CARNET DE LA MAISON</p>
+          <div className="mt-8 grid border-y border-[#7A263A]/18 md:grid-cols-3">
+            {["Une maison, pas un simple vestiaire.", "Le confort peut être très habillé.", "Le lancement sera une première confidence."].map((title, index) => <article key={title} className="border-b border-[#7A263A]/18 py-7 last:border-b-0 md:border-b-0 md:border-r md:px-7 md:first:pl-0 md:last:border-r-0"><p className="text-[0.6rem] tracking-[0.16em] text-[#7A263A]">NOTE 0{index + 1}</p><h3 className="mt-4 font-display text-3xl leading-[0.92]">{title}</h3><p className="mt-4 text-sm leading-6 text-[#6A4C59]/72">{index === 0 ? "ÉMÉLYS se construit avec lenteur, afin que chaque détail ait une raison d’être." : index === 1 ? "La douceur est envisagée comme une allure : vivante, précise et complètement assumée." : "La liste de la maison recevra les nouvelles, les détails et les premières invitations."}</p></article>)}
           </div>
         </div>
       </section>

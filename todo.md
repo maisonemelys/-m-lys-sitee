@@ -29,3 +29,6 @@
 - [x] Update social destinations to the supplied Instagram and TikTok URLs.
 - [x] Preserve the waitlist, owner-only admin page, and CSV export through the multi-page refactor.
 - [x] Re-test mobile and desktop navigation, social links, sign-in/account states, waitlist behavior, and owner admin access.
+- [x] Restore the former homepage editorial information: house statement, swan signature, rituals, launch 2027, and maison journal.
+- [x] Keep the #7A263A bordeaux accent, calligraphic signatures, simplified shared header, multi-page menu, waitlist, and account route intact.
+- [x] Recheck the restored homepage on mobile and desktop, including the waiting-list flow.
