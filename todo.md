@@ -36,3 +36,7 @@
 - [x] Update the ÉMÉLYS signature treatment to a high-fashion serif wordmark with the small descriptor Parisian Loungewear, following the supplied visual reference.
 - [x] Recompose the shared header, homepage, and editorial pages with a more structured fashion-house hierarchy while preserving all working account, waitlist, social, and admin flows.
 - [x] Verify responsive presentation, navigation, account, waitlist, and owner admin behaviour after the fashion-house redesign.
+- [x] Create an isolated ÉMÉLYS wordmark and an ÉM monogram without the pink box or paper background, using the supplied visual references only for the lettering direction.
+- [x] Replace the hero box image with the isolated signature treatment and add the ÉM monogram as a refined supporting brand detail.
+- [x] Preserve the fashion-house header, bordeaux palette, pages, waitlist, account, social links, and owner-only admin flow.
+- [x] Verify the updated signature and monogram on mobile and desktop, including the preserved waitlist and account paths.

@@ -45,19 +45,22 @@ export default function Home() {
     <main className="min-h-screen bg-[#FAF7EA] text-[#6A4C59] selection:bg-[#FFD7DB]">
       <SiteHeader />
 
-      <section className="relative grid min-h-[calc(100svh-6.5rem)] overflow-hidden border-b border-[#7A263A]/15 bg-[#FFD7DB]/18 lg:grid-cols-[0.92fr_1.08fr]">
+      <section className="relative grid min-h-[calc(100svh-6.5rem)] overflow-hidden border-b border-[#7A263A]/15 bg-[#FAF7EA] lg:grid-cols-[0.92fr_1.08fr]">
         <div className="order-2 flex flex-col justify-between px-5 py-12 sm:px-8 lg:order-1 lg:px-14 lg:py-16">
           <p className="text-[0.6rem] tracking-[0.2em] text-[#7A263A]">LA PREMIÈRE CONFIDENCE — LANCEMENT 2027</p>
           <div className="my-12 lg:my-auto">
-            <BrandWordmark link={false} className="items-start text-left" />
-            <h1 className="mt-10 max-w-xl font-display text-[clamp(3.4rem,6.2vw,6.5rem)] leading-[0.84] tracking-[-0.06em]">Le cliché<br />nous va <em className="font-normal">si bien.</em></h1>
+            <h1 className="max-w-xl font-display text-[clamp(3.4rem,6.2vw,6.5rem)] leading-[0.84] tracking-[-0.06em]">Le cliché<br />nous va <em className="font-normal">si bien.</em></h1>
             <p className="mt-6 max-w-md font-display text-xl leading-snug text-[#6A4C59]/82 sm:text-2xl">Une garde-robe intime, romantique et assurée, pensée pour les heures qui vous appartiennent.</p>
           </div>
           <div className="flex flex-wrap items-center gap-5"><Link href="/a-propos" className="inline-flex items-center gap-2 bg-[#7A263A] px-5 py-3.5 text-[0.64rem] tracking-[0.12em] text-[#FAF7EA]">ENTRER DANS LA MAISON <ArrowDownRight className="h-4 w-4" /></Link><Link href="/inspiration" className="border-b border-[#7A263A] pb-1 text-[0.64rem] tracking-[0.12em] text-[#7A263A]">DÉCOUVRIR LE LANGAGE DE LA MAISON</Link></div>
         </div>
-        <figure className="order-1 min-h-[48svh] bg-[#F8EEEE] lg:order-2 lg:min-h-0">
-          <img src="/manus-storage/emelys-signature-reference_73464209.png" alt="Signature ÉMÉLYS Parisian Loungewear sur une papeterie rose poudré" className="h-full w-full object-cover object-center" />
-        </figure>
+        <div className="order-1 flex min-h-[42svh] flex-col items-center justify-center px-5 py-12 text-center lg:order-2 lg:min-h-0 lg:px-12">
+          <BrandWordmark link={false} />
+          <div className="mt-9 flex flex-col items-center gap-3">
+            <img src="/manus-storage/emelys-em-monogram-clean_aa14e733.png" alt="Monogramme ÉM ÉMÉLYS" className="h-24 w-24 object-contain sm:h-28 sm:w-28" />
+            <span className="text-[0.58rem] tracking-[0.17em] text-[#7A263A]/75">LE MONOGRAMME DE LA MAISON</span>
+          </div>
+        </div>
       </section>
 
       <section className="border-t border-[#7A263A]/15 px-5 py-16 sm:px-8 sm:py-24">
