@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, waitlistSignups } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +89,28 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+export async function createWaitlistSignup(email: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database unavailable");
+
+  const normalizedEmail = email.trim().toLowerCase();
+  const existing = await db
+    .select({ id: waitlistSignups.id })
+    .from(waitlistSignups)
+    .where(eq(waitlistSignups.email, normalizedEmail))
+    .limit(1);
+
+  if (existing.length > 0) {
+    return { status: "existing" as const };
+  }
+
+  await db.insert(waitlistSignups).values({ email: normalizedEmail });
+  return { status: "created" as const };
+}
+
+export async function listWaitlistSignups() {
+  const db = await getDb();
+  if (!db) throw new Error("Database unavailable");
+
+  return db.select().from(waitlistSignups).orderBy(desc(waitlistSignups.createdAt));
+}

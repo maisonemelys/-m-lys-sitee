@@ -1,4 +1,22 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", Arial, sans-serif;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { background: #f7f0e6; }
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: #f7f0e6;
+    color: #3d2420;
+    font-family: "DM Sans", Arial, sans-serif;
+  }
+  button, input { font: inherit; }
+}
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
