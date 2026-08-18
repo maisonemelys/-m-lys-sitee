@@ -22,3 +22,10 @@
 - [x] Place IMG_8672 in « La maison », IMG_8671 in « Après le bain », and IMG_8669 near the waitlist or footer with one image maximum per section.
 - [x] Preserve the logo, swan seal, floral motifs, exact waitlist copy, social links, and owner administration through the material-image update.
 - [x] Recheck mobile and desktop visual balance, waitlist behavior, and owner administration after image integration.
+- [x] Simplify the public visual system with more white space, fewer decorative elements, calligraphic emphasis, and restrained bordeaux accents.
+- [x] Replace the single-page public navigation with a shared multi-page ÉMÉLYS header and routes for Accueil, À propos, Inspiration, Réseaux sociaux, and Compte.
+- [x] Create distinct editorial pages for À propos, Inspiration, and Réseaux sociaux rather than placing all information on the homepage.
+- [x] Add a user account page using the existing sign-in system, with a clear create/sign-in call to action and an authenticated profile state.
+- [x] Update social destinations to the supplied Instagram and TikTok URLs.
+- [x] Preserve the waitlist, owner-only admin page, and CSV export through the multi-page refactor.
+- [x] Re-test mobile and desktop navigation, social links, sign-in/account states, waitlist behavior, and owner admin access.
