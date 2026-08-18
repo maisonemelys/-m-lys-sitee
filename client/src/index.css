@@ -1,18 +1,25 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Hello Paris";
+  src: local("Hello Paris"), local("helloParis");
+  font-display: swap;
+}
+
 @theme inline {
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-brand: "Hello Paris", "Allura", cursive;
+  --font-display: "Old Standard TT", Georgia, serif;
   --font-sans: "DM Sans", Arial, sans-serif;
 }
 
 @layer base {
   * { box-sizing: border-box; }
-  html { background: #f7f0e6; }
+  html { background: #FAF7EA; }
   body {
     margin: 0;
     min-width: 320px;
-    background: #f7f0e6;
-    color: #3d2420;
+    background: #FAF7EA;
+    color: #6A4C59;
     font-family: "DM Sans", Arial, sans-serif;
   }
   button, input { font: inherit; }

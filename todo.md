@@ -12,3 +12,9 @@
 - [x] Expand the landing page into a richer single-page brand experience with editorial sections, anchored navigation, and mobile-first storytelling.
 - [x] Preserve the working waitlist form, owner-only admin space, and social destinations through the redesign.
 - [x] Re-test responsive layouts, accessibility, signup behavior, and owner administration after the redesign.
+- [x] Apply the approved ÉMÉLYS palette: #FAF7EA ivory, #FFD7DB blush pink, and #6A4C59 plum-bordeaux.
+- [x] Establish the brand typography system with Old Standard for editorial text and a dedicated Hello Paris integration path for the ÉMÉLYS signature.
+- [x] Add an elegant swan seal and restrained tonal floral ornaments without changing the supplied logo.
+- [x] Recompose the public landing page as a stationery-inspired brand journey while preserving all required launch copy and calls to action.
+- [x] Harmonize the protected admin page and the waitlist presentation with the approved palette.
+- [x] Verify the updated site across mobile and desktop, including sign-up, duplicate protection, access protection, and CSV export.
