@@ -18,3 +18,7 @@
 - [x] Recompose the public landing page as a stationery-inspired brand journey while preserving all required launch copy and calls to action.
 - [x] Harmonize the protected admin page and the waitlist presentation with the approved palette.
 - [x] Verify the updated site across mobile and desktop, including sign-up, duplicate protection, access protection, and CSV export.
+- [x] Prepare and web-optimize IMG_8671, IMG_8672, and IMG_8669 as the only new material images for the public site.
+- [x] Place IMG_8672 in « La maison », IMG_8671 in « Après le bain », and IMG_8669 near the waitlist or footer with one image maximum per section.
+- [x] Preserve the logo, swan seal, floral motifs, exact waitlist copy, social links, and owner administration through the material-image update.
+- [x] Recheck mobile and desktop visual balance, waitlist behavior, and owner administration after image integration.

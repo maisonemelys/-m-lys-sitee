@@ -109,6 +109,10 @@ export default function Home() {
               <p className="text-sm leading-6 text-[#6A4C59]/76"><span className="mb-2 block font-display text-2xl text-[#6A4C59]">Une allure</span>Le glamour français, le ballet, le boudoir et les années 80–2000, avec douceur et retenue.</p>
               <p className="text-sm leading-6 text-[#6A4C59]/76"><span className="mb-2 block font-display text-2xl text-[#6A4C59]">Un choix</span>S’habiller pour se plaire. Rester tendre sans se rendre plus petite.</p>
             </div>
+            <figure className="relative mt-10 overflow-hidden border border-[#6A4C59]/20 bg-[#FFD7DB]/20">
+              <img src="/manus-storage/emelys-fabric-rolls_af410ca7.jpg" alt="Rouleaux de tissus rose et ivoire sélectionnés pour l’univers ÉMÉLYS" className="h-52 w-full object-cover object-center sm:h-60" />
+              <figcaption className="absolute bottom-3 left-3 bg-[#FAF7EA]/92 px-3 py-2 text-[0.6rem] tracking-[0.16em] text-[#6A4C59]">ÉTUDE DE MATIÈRES — ROSE & IVOIRE</figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -133,7 +137,21 @@ export default function Home() {
         <div className="mx-auto max-w-[1280px]">
           <div className="max-w-2xl"><p className="text-[0.66rem] tracking-[0.22em] text-[#6A4C59]/72">LES RITUELS ÉMÉLYS</p><h2 className="mt-5 font-display text-[clamp(3.1rem,6vw,6.2rem)] leading-[0.82] tracking-[-0.055em]">Porter le temps autrement.</h2></div>
           <div className="mt-14 divide-y divide-[#6A4C59]/20 border-y border-[#6A4C59]/20">
-            {rituals.map((ritual) => <article key={ritual.number} className="grid gap-4 py-7 sm:grid-cols-[70px_1fr_1.25fr] sm:gap-8 sm:py-9"><p className="font-display text-2xl text-[#6A4C59]/65">{ritual.number}</p><h3 className="font-display text-4xl leading-none sm:text-5xl">{ritual.title}</h3><p className="max-w-md text-sm leading-6 text-[#6A4C59]/74">{ritual.detail}</p></article>)}
+            {rituals.map((ritual) => (
+              <article key={ritual.number} className="grid gap-4 py-7 sm:grid-cols-[70px_1fr_1.25fr] sm:gap-8 sm:py-9">
+                <p className="font-display text-2xl text-[#6A4C59]/65">{ritual.number}</p>
+                <h3 className="font-display text-4xl leading-none sm:text-5xl">{ritual.title}</h3>
+                <div className="max-w-md">
+                  <p className="text-sm leading-6 text-[#6A4C59]/74">{ritual.detail}</p>
+                  {ritual.number === "II" && (
+                    <figure className="relative mt-5 overflow-hidden border border-[#6A4C59]/20 bg-[#FFD7DB]/25">
+                      <img src="/manus-storage/emelys-satin-atelier_9740d51d.jpg" alt="Satin rose en cours de confection à la machine" className="h-44 w-full object-cover object-center" />
+                      <figcaption className="absolute bottom-3 left-3 bg-[#FAF7EA]/92 px-3 py-2 text-[0.6rem] tracking-[0.16em] text-[#6A4C59]">SAVOIR-FAIRE & SATIN</figcaption>
+                    </figure>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -158,6 +176,7 @@ export default function Home() {
 
       <section id="waitlist" className="relative bg-[#FFD7DB]/28 px-5 py-20 sm:px-8 md:px-12 md:py-28">
         <BotanicalSprig className="pointer-events-none absolute left-[4%] top-8 h-36 w-44 text-[#6A4C59]/12 md:h-48 md:w-60" />
+        <img src="/manus-storage/emelys-ribbons_b0f2a044.jpg" alt="Rubans rose et ivoire de l’univers ÉMÉLYS" className="pointer-events-none absolute bottom-0 right-0 h-[34%] w-[62%] object-cover opacity-25 mix-blend-multiply md:h-full md:w-[32%]" />
         <div className="relative mx-auto max-w-2xl text-center"><SwanSeal className="mx-auto h-10 w-9 text-[#6A4C59]/80" /><p className="mt-5 text-[0.66rem] tracking-[0.22em] text-[#6A4C59]/72">LA LISTE DE LA MAISON</p><h2 className="mt-5 font-display text-[clamp(3rem,7vw,6.2rem)] leading-[0.84] tracking-[-0.055em]">Réserve ta place.</h2><p className="mx-auto mt-5 max-w-md font-display text-2xl leading-tight text-[#6A4C59]/84">Sois la première informée du lancement.</p>
           <form onSubmit={handleSubmit} className="mx-auto mt-9 flex max-w-xl flex-col gap-3 sm:flex-row"><label className="sr-only" htmlFor="waitlist-email">Adresse e-mail</label><input id="waitlist-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="votre@email.com" required autoComplete="email" className="min-h-12 flex-1 border border-[#6A4C59]/35 bg-[#FAF7EA]/88 px-4 text-center text-sm text-[#6A4C59] outline-none placeholder:text-[#6A4C59]/45 focus:border-[#6A4C59] sm:text-left" /><button type="submit" disabled={joinWaitlist.isPending} className="min-h-12 bg-[#6A4C59] px-6 text-sm tracking-[0.03em] text-[#FAF7EA] transition-colors hover:bg-[#FFD7DB] hover:text-[#6A4C59] disabled:cursor-wait disabled:opacity-70"><span className={joinWaitlist.isPending ? "opacity-60" : ""}>Je réserve ma place</span></button></form>
           <p className="mt-3 min-h-5 text-sm text-[#6A4C59]/75" role="status" aria-live="polite">{feedback}</p>
