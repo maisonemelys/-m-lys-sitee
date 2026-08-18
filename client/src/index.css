@@ -8,6 +8,7 @@
 
 @theme inline {
   --font-brand: "Hello Paris", "Allura", cursive;
+  --font-wordmark: "Bodoni Moda", "Times New Roman", serif;
   --font-display: "Old Standard TT", Georgia, serif;
   --font-sans: "DM Sans", Arial, sans-serif;
 }

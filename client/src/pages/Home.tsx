@@ -1,3 +1,4 @@
+import BrandWordmark from "@/components/BrandWordmark";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { trpc } from "@/lib/trpc";
@@ -44,22 +45,19 @@ export default function Home() {
     <main className="min-h-screen bg-[#FAF7EA] text-[#6A4C59] selection:bg-[#FFD7DB]">
       <SiteHeader />
 
-      <section className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1fr_0.85fr] lg:py-20">
-        <div className="order-2 max-w-2xl lg:order-1">
-          <p className="text-[0.62rem] tracking-[0.2em] text-[#7A263A]">MAISON DE LOUNGEWEAR</p>
-          <h1 className="mt-6 font-display text-[clamp(4.6rem,11vw,9.5rem)] leading-[0.78] tracking-[-0.075em]">Le cliché<br />nous va<br /><em className="font-normal">si bien.</em></h1>
-          <p className="mt-7 max-w-md font-display text-xl leading-snug text-[#6A4C59]/82 sm:text-2xl">Une féminité romantique, assumée et intemporelle, pensée pour les heures qui vous appartiennent.</p>
-          <div className="mt-9 flex flex-wrap items-center gap-5">
-            <Link href="/a-propos" className="inline-flex items-center gap-2 bg-[#7A263A] px-5 py-3.5 text-[0.64rem] tracking-[0.12em] text-[#FAF7EA]">ENTRER DANS LA MAISON <ArrowDownRight className="h-4 w-4" /></Link>
-            <Link href="/inspiration" className="border-b border-[#7A263A]/60 pb-1 text-[0.64rem] tracking-[0.12em] text-[#7A263A]">VOIR L’INSPIRATION</Link>
+      <section className="relative grid min-h-[calc(100svh-6.5rem)] overflow-hidden border-b border-[#7A263A]/15 bg-[#FFD7DB]/18 lg:grid-cols-[0.92fr_1.08fr]">
+        <div className="order-2 flex flex-col justify-between px-5 py-12 sm:px-8 lg:order-1 lg:px-14 lg:py-16">
+          <p className="text-[0.6rem] tracking-[0.2em] text-[#7A263A]">LA PREMIÈRE CONFIDENCE — LANCEMENT 2027</p>
+          <div className="my-12 lg:my-auto">
+            <BrandWordmark link={false} className="items-start text-left" />
+            <h1 className="mt-10 max-w-xl font-display text-[clamp(3.4rem,6.2vw,6.5rem)] leading-[0.84] tracking-[-0.06em]">Le cliché<br />nous va <em className="font-normal">si bien.</em></h1>
+            <p className="mt-6 max-w-md font-display text-xl leading-snug text-[#6A4C59]/82 sm:text-2xl">Une garde-robe intime, romantique et assurée, pensée pour les heures qui vous appartiennent.</p>
           </div>
+          <div className="flex flex-wrap items-center gap-5"><Link href="/a-propos" className="inline-flex items-center gap-2 bg-[#7A263A] px-5 py-3.5 text-[0.64rem] tracking-[0.12em] text-[#FAF7EA]">ENTRER DANS LA MAISON <ArrowDownRight className="h-4 w-4" /></Link><Link href="/inspiration" className="border-b border-[#7A263A] pb-1 text-[0.64rem] tracking-[0.12em] text-[#7A263A]">DÉCOUVRIR LE LANGAGE DE LA MAISON</Link></div>
         </div>
-        <div className="order-1 justify-self-center lg:order-2 lg:justify-self-end">
-          <div className="relative aspect-[4/5] w-[min(78vw,380px)] bg-[#FFD7DB]/42 p-4 sm:p-6">
-            <img src="/manus-storage/emelys-brand-logo_477abab0.jpg" alt="Logo ÉMÉLYS, monogramme et signature de la maison" className="h-full w-full object-contain" />
-            <span className="absolute bottom-4 left-4 bg-[#FAF7EA] px-2.5 py-1.5 text-[0.55rem] tracking-[0.16em] text-[#7A263A]">LANCEMENT 2027</span>
-          </div>
-        </div>
+        <figure className="order-1 min-h-[48svh] bg-[#F8EEEE] lg:order-2 lg:min-h-0">
+          <img src="/manus-storage/emelys-signature-reference_73464209.png" alt="Signature ÉMÉLYS Parisian Loungewear sur une papeterie rose poudré" className="h-full w-full object-cover object-center" />
+        </figure>
       </section>
 
       <section className="border-t border-[#7A263A]/15 px-5 py-16 sm:px-8 sm:py-24">
