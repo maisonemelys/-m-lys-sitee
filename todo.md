@@ -81,3 +81,7 @@
 - [x] Re-test the free pre-reservation, responsive mobile layout, personalised confirmation, and transactional welcome delivery.
 - [x] Add explicit original envelope, lace, and seal details to the public invitation and verify their mobile rendering.
 - [x] Verify the latest welcome e-mail template through a provider test delivery without affecting real waitlist data.
+- [x] Send a private owner alert to contact@maisonemelys.com for every newly created pre-reservation, including the collected production-planning fields.
+- [x] Ensure duplicate updates never trigger a second client welcome e-mail or a second owner alert.
+- [x] Document how the stored subscriber list can support future launch, collection, and editorial communications.
+- [x] Test the client email, owner alert, duplicate protection, and owner dashboard after the change.

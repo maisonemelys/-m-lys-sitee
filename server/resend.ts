@@ -6,6 +6,9 @@ export type PreReservationEmailInput = {
 };
 
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
+type EmailConfig = { apiKey?: string; from?: string; fetchImpl?: FetchLike };
+
+export const OWNER_ALERT_EMAIL = "contact@maisonemelys.com";
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>'"]/g, (character) => ({
@@ -29,7 +32,7 @@ export function buildPreReservationEmail(input: PreReservationEmailInput) {
 
 export async function sendPreReservationEmail(
   input: PreReservationEmailInput,
-  config: { apiKey?: string; from?: string; fetchImpl?: FetchLike } = {},
+  config: EmailConfig = {},
 ) {
   const apiKey = config.apiKey ?? process.env.RESEND_API_KEY;
   const from = config.from ?? process.env.EMAIL_FROM;
@@ -58,6 +61,53 @@ export async function sendPreReservationEmail(
 
   if (!response.ok) {
     throw new Error(`Resend email delivery failed with status ${response.status}`);
+  }
+
+  return response.json() as Promise<{ id: string }>;
+}
+
+export function buildOwnerPreReservationAlert(input: PreReservationEmailInput, receivedAt = new Date()) {
+  const firstName = escapeHtml(input.firstName.trim());
+  const email = escapeHtml(input.email.trim().toLowerCase());
+  const size = escapeHtml(input.size);
+  const colorPersona = escapeHtml(input.colorPersona);
+  const date = receivedAt.toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" });
+
+  return {
+    subject: `Nouvelle pré-réservation ÉMÉLYS — ${input.firstName.trim()}`,
+    text: `Nouvelle pré-réservation ÉMÉLYS\n\nPrénom : ${input.firstName.trim()}\nE-mail : ${input.email.trim().toLowerCase()}\nPersonnalité / couleur : ${input.colorPersona}\nTaille : ${input.size}\nInscription : ${date}\n\nCette alerte est privée et réservée à la maison.`,
+    html: `<!doctype html><html lang="fr"><body style="margin:0;background:#FAF7EA;color:#6A4C59;font-family:Georgia,'Times New Roman',serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#FAF7EA;"><tr><td style="padding:28px 14px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:#FFF9F0;border:1px solid #7A263A;"><tr><td style="padding:28px 30px;"><p style="margin:0;color:#7A263A;font-family:Arial,sans-serif;font-size:10px;letter-spacing:2px;">ÉMÉLYS — ALERTE PRIVÉE</p><h1 style="margin:14px 0 0;color:#7A263A;font-size:30px;font-weight:400;line-height:1.1;">Une nouvelle personne rejoint la liste.</h1><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:24px;border-top:1px solid #D19AA8;border-bottom:1px solid #D19AA8;"><tr><td style="padding:17px 0;"><p style="margin:0 0 10px;font-size:15px;line-height:1.55;"><strong>Prénom :</strong> ${firstName}</p><p style="margin:0 0 10px;font-size:15px;line-height:1.55;"><strong>E-mail :</strong> ${email}</p><p style="margin:0 0 10px;font-size:15px;line-height:1.55;"><strong>Personnalité / couleur :</strong> ${colorPersona}</p><p style="margin:0 0 10px;font-size:15px;line-height:1.55;"><strong>Taille :</strong> ${size}</p><p style="margin:0;font-size:15px;line-height:1.55;"><strong>Inscription :</strong> ${date}</p></td></tr></table><p style="margin:22px 0 0;color:#7A263A;font-size:12px;font-style:italic;">Cette alerte est privée et réservée à la maison.</p></td></tr></table></td></tr></table></body></html>`,
+  };
+}
+
+export async function sendOwnerPreReservationAlert(input: PreReservationEmailInput, config: EmailConfig = {}) {
+  const apiKey = config.apiKey ?? process.env.RESEND_API_KEY;
+  const from = config.from ?? process.env.EMAIL_FROM;
+  const fetchImpl = config.fetchImpl ?? fetch;
+
+  if (!apiKey || !from) {
+    throw new Error("Resend email configuration is incomplete");
+  }
+
+  const content = buildOwnerPreReservationAlert(input);
+  const response = await fetchImpl("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from,
+      to: OWNER_ALERT_EMAIL,
+      subject: content.subject,
+      html: content.html,
+      text: content.text,
+      tags: [{ name: "type", value: "owner-pre-reservation-alert" }],
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Resend owner alert delivery failed with status ${response.status}`);
   }
 
   return response.json() as Promise<{ id: string }>;

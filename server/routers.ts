@@ -5,7 +5,7 @@ import { createWaitlistSignup, getWaitlistDemandSummary, listWaitlistSignups } f
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
-import { sendPreReservationEmail } from "./resend";
+import { sendOwnerPreReservationAlert, sendPreReservationEmail } from "./resend";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -32,6 +32,7 @@ export const appRouter = router({
       .mutation(async ({ input }) => {
         const signup = await createWaitlistSignup(input);
         let emailStatus: "sent" | "unavailable" | "not-applicable" = "not-applicable";
+        let ownerAlertStatus: "sent" | "unavailable" | "not-applicable" = "not-applicable";
 
         if (signup.status === "created") {
           try {
@@ -41,9 +42,17 @@ export const appRouter = router({
             emailStatus = "unavailable";
             console.error("[Waitlist] Confirmation email could not be sent:", error);
           }
+
+          try {
+            await sendOwnerPreReservationAlert(input);
+            ownerAlertStatus = "sent";
+          } catch (error) {
+            ownerAlertStatus = "unavailable";
+            console.error("[Waitlist] Owner alert could not be sent:", error);
+          }
         }
 
-        return { ...signup, emailStatus };
+        return { ...signup, emailStatus, ownerAlertStatus };
       }),
     list: protectedProcedure.query(async ({ ctx }) => {
       if (ctx.user.role !== "admin") {
