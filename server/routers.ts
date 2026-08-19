@@ -5,6 +5,7 @@ import { createWaitlistSignup, getWaitlistDemandSummary, listWaitlistSignups } f
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
+import { sendPreReservationEmail } from "./resend";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -28,7 +29,22 @@ export const appRouter = router({
         size: z.enum(["XS", "S", "M", "L", "XL", "XXL"]),
         colorPersona: z.enum(["Rose Charlotte — romantique", "Rouge Samantha — audacieuse", "Mauve Miranda — affirmée", "Ivoire Carrie — iconique"]),
       }))
-      .mutation(async ({ input }) => createWaitlistSignup(input)),
+      .mutation(async ({ input }) => {
+        const signup = await createWaitlistSignup(input);
+        let emailStatus: "sent" | "unavailable" | "not-applicable" = "not-applicable";
+
+        if (signup.status === "created") {
+          try {
+            await sendPreReservationEmail(input);
+            emailStatus = "sent";
+          } catch (error) {
+            emailStatus = "unavailable";
+            console.error("[Waitlist] Confirmation email could not be sent:", error);
+          }
+        }
+
+        return { ...signup, emailStatus };
+      }),
     list: protectedProcedure.query(async ({ ctx }) => {
       if (ctx.user.role !== "admin") {
         throw new TRPCError({ code: "FORBIDDEN", message: "Accès réservé à la propriétaire." });

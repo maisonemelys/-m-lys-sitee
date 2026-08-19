@@ -1,14 +1,11 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
 import { trpc } from "@/lib/trpc";
+import { formatWaitlistCsv, type WaitlistCsvRow } from "@/lib/waitlistCsv";
 import { Download, LogOut, Mail, Sparkles } from "lucide-react";
 
-function downloadCsv(rows: Array<{ firstName: string | null; email: string; size: string | null; colorPersona: string | null; createdAt: Date }>) {
-  const header = "prenom,email,taille,personnalite_couleur,inscrit_le";
-  const content = [
-    header,
-    ...rows.map(({ firstName, email, size, colorPersona, createdAt }) => `"${(firstName ?? "").replace(/"/g, '""')}","${email.replace(/"/g, '""')}","${(size ?? "").replace(/"/g, '""')}","${(colorPersona ?? "").replace(/"/g, '""')}","${new Date(createdAt).toISOString()}"`),
-  ].join("\n");
+function downloadCsv(rows: WaitlistCsvRow[]) {
+  const content = formatWaitlistCsv(rows);
   const blob = new Blob([content], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");

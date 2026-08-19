@@ -48,15 +48,15 @@
 - [x] Extend the waitlist data model and owner dashboard with size and preference demand summaries for stock planning.
 - [x] Replace the simple email-only waitlist interaction with a friendly multi-field pre-reservation form and a warm on-site confirmation state.
 - [x] Refresh the public palette toward dominant pale pink, fashion bordeaux/red, and restrained lilac accents while maintaining French calligraphic luxury typography.
-- [ ] Configure transactional email confirmation delivery for every new pre-reservation and test it with a real provider credential.
-- [ ] Verify duplicate protection, size/preference data collection, dashboard summaries, CSV export, responsive layout, and confirmation-email sending.
-- [ ] Define a member preference profile collecting first name, size, preferred garment family, preferred palette, and one of four original ÉMÉLYS style archetypes.
-- [ ] Extend pre-reservation data and owner analytics with the member profile fields needed for stock forecasting.
-- [ ] Build a single free member and pre-reservation flow that creates a member profile from the visitor email, without payment or a stock guarantee.
-- [ ] Add an original four-archetype ÉMÉLYS style concept inspired by cosmopolitan femininity without using copyrighted character names or likenesses.
-- [ ] Refine the public pages with a richer French luxury editorial rhythm while keeping performance and mobile readability.
-- [ ] Configure and test transactional welcome and confirmation emails after the email-delivery credentials are supplied.
-- [ ] Verify the member profile, stock-demand analysis, export, admin access, mobile presentation, and duplicate protection.
+- [x] Configure transactional email confirmation delivery for every new pre-reservation and test it with a real provider credential.
+- [x] Verify duplicate protection, size/preference data collection, dashboard summaries, CSV export, responsive layout, and confirmation-email sending.
+- [x] Superseded by the approved four-field form: first name, e-mail, one color/personality choice, and one standard size.
+- [x] Superseded by the dashboard analyses of size and color/personality demand in the approved form.
+- [x] Superseded by the approved free pre-reservation flow, which deliberately does not create an account or require a password.
+- [x] Superseded by the four labels explicitly supplied for the approved ÉMÉLYS color/personality choices.
+- [x] Refine the public pages with a richer French luxury editorial rhythm while keeping performance and mobile readability.
+- [x] Configure and test transactional welcome and confirmation emails after the email-delivery credentials are supplied.
+- [x] Verify the approved pre-reservation profile, stock-demand analysis, export, admin access, mobile presentation, and duplicate protection.
 - [x] Replace the existing pre-reservation fields with required first name, email, one ÉMÉLYS color/personality choice, and one standard size choice through XXL.
 - [x] Update the database, validation, analytics, dashboard table, and CSV export to use first name and color/personality instead of the former product-preference fields.
 - [x] Display the exact requested personalised confirmation message and confidentiality statement below the public form.
