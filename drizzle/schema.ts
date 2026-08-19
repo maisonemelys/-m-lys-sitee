@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { boolean, int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -27,7 +27,12 @@ export type InsertUser = typeof users.$inferInsert;
 
 export const waitlistSignups = mysqlTable("waitlistSignups", {
   id: int("id").autoincrement().primaryKey(),
+  firstName: varchar("firstName", { length: 120 }),
   email: varchar("email", { length: 320 }).notNull().unique(),
+  size: varchar("size", { length: 16 }),
+  colorPersona: varchar("colorPersona", { length: 80 }),
+  firstPiece: varchar("firstPiece", { length: 64 }),
+  emailConsent: boolean("emailConsent").default(false).notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 

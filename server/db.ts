@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { InsertUser, users, waitlistSignups } from "../drizzle/schema";
 import { ENV } from './_core/env';
@@ -89,11 +89,18 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-export async function createWaitlistSignup(email: string) {
+export type PreReservationInput = {
+  firstName: string;
+  email: string;
+  size: string;
+  colorPersona: string;
+};
+
+export async function createWaitlistSignup(input: PreReservationInput) {
   const db = await getDb();
   if (!db) throw new Error("Database unavailable");
 
-  const normalizedEmail = email.trim().toLowerCase();
+  const normalizedEmail = input.email.trim().toLowerCase();
   const existing = await db
     .select({ id: waitlistSignups.id })
     .from(waitlistSignups)
@@ -101,10 +108,20 @@ export async function createWaitlistSignup(email: string) {
     .limit(1);
 
   if (existing.length > 0) {
-    return { status: "existing" as const };
+    await db
+      .update(waitlistSignups)
+      .set({ firstName: input.firstName, size: input.size, colorPersona: input.colorPersona, emailConsent: true })
+      .where(eq(waitlistSignups.email, normalizedEmail));
+    return { status: "updated" as const };
   }
 
-  await db.insert(waitlistSignups).values({ email: normalizedEmail });
+  await db.insert(waitlistSignups).values({
+    firstName: input.firstName,
+    email: normalizedEmail,
+    size: input.size,
+    colorPersona: input.colorPersona,
+    emailConsent: true,
+  });
   return { status: "created" as const };
 }
 
@@ -113,4 +130,24 @@ export async function listWaitlistSignups() {
   if (!db) throw new Error("Database unavailable");
 
   return db.select().from(waitlistSignups).orderBy(desc(waitlistSignups.createdAt));
+}
+
+export async function getWaitlistDemandSummary() {
+  const db = await getDb();
+  if (!db) throw new Error("Database unavailable");
+
+  const [bySize, byColorPersona] = await Promise.all([
+    db
+      .select({ label: waitlistSignups.size, count: sql<number>`count(*)` })
+      .from(waitlistSignups)
+      .groupBy(waitlistSignups.size)
+      .orderBy(desc(sql`count(*)`)),
+    db
+      .select({ label: waitlistSignups.colorPersona, count: sql<number>`count(*)` })
+      .from(waitlistSignups)
+      .groupBy(waitlistSignups.colorPersona)
+      .orderBy(desc(sql`count(*)`)),
+  ]);
+
+  return { bySize, byColorPersona };
 }

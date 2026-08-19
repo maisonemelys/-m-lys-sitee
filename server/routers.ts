@@ -1,7 +1,7 @@
 import { COOKIE_NAME } from "@shared/const";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { createWaitlistSignup, listWaitlistSignups } from "./db";
+import { createWaitlistSignup, getWaitlistDemandSummary, listWaitlistSignups } from "./db";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
@@ -22,13 +22,24 @@ export const appRouter = router({
 
   waitlist: router({
     join: publicProcedure
-      .input(z.object({ email: z.string().trim().email("Veuillez saisir une adresse e-mail valide.") }))
-      .mutation(async ({ input }) => createWaitlistSignup(input.email)),
+      .input(z.object({
+        firstName: z.string().trim().min(1, "Veuillez saisir votre prénom.").max(120),
+        email: z.string().trim().email("Veuillez saisir une adresse e-mail valide."),
+        size: z.enum(["XS", "S", "M", "L", "XL", "XXL"]),
+        colorPersona: z.enum(["Rose Charlotte — romantique", "Rouge Samantha — audacieuse", "Mauve Miranda — affirmée", "Ivoire Carrie — iconique"]),
+      }))
+      .mutation(async ({ input }) => createWaitlistSignup(input)),
     list: protectedProcedure.query(async ({ ctx }) => {
       if (ctx.user.role !== "admin") {
         throw new TRPCError({ code: "FORBIDDEN", message: "Accès réservé à la propriétaire." });
       }
       return listWaitlistSignups();
+    }),
+    demandSummary: protectedProcedure.query(async ({ ctx }) => {
+      if (ctx.user.role !== "admin") {
+        throw new TRPCError({ code: "FORBIDDEN", message: "Accès réservé à la propriétaire." });
+      }
+      return getWaitlistDemandSummary();
     }),
   }),
 });

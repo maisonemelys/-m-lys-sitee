@@ -12,6 +12,11 @@ const rituals = [
   { number: "III", title: "Le soir", text: "Une silhouette qui accompagne les pages lues trop tard, les fleurs près du lit et le temps retrouvé." },
 ];
 
+const sizes = ["XS", "S", "M", "L", "XL", "XXL"] as const;
+const colorPersonas = ["Rose Charlotte — romantique", "Rouge Samantha — audacieuse", "Mauve Miranda — affirmée", "Ivoire Carrie — iconique"] as const;
+type Size = (typeof sizes)[number];
+type ColorPersona = (typeof colorPersonas)[number];
+
 function SwanSeal() {
   return (
     <svg viewBox="0 0 160 190" className="h-44 w-36 text-[#7A263A] sm:h-56 sm:w-44" fill="none" aria-hidden="true">
@@ -25,11 +30,15 @@ function SwanSeal() {
 }
 
 export default function Home() {
+  const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
+  const [size, setSize] = useState<Size>("M");
+  const [colorPersona, setColorPersona] = useState<ColorPersona>("Rose Charlotte — romantique");
   const [feedback, setFeedback] = useState("");
   const joinWaitlist = trpc.waitlist.join.useMutation({
-    onSuccess: (result) => {
-      setFeedback(result.status === "existing" ? "Cette adresse est déjà inscrite. À très bientôt." : "Votre place est réservée. Bienvenue dans la maison ÉMÉLYS.");
+    onSuccess: () => {
+      setFeedback(`Merci ${firstName} — tu fais maintenant partie de l'histoire ÉMÉLYS. Tu seras la première informée du lancement.`);
+      setFirstName("");
       setEmail("");
     },
     onError: (error) => setFeedback(error.message || "Une erreur est survenue. Réessayez dans un instant."),
@@ -38,14 +47,14 @@ export default function Home() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setFeedback("");
-    joinWaitlist.mutate({ email });
+    joinWaitlist.mutate({ firstName, email, size, colorPersona });
   };
 
   return (
-    <main className="min-h-screen bg-[#FAF7EA] text-[#6A4C59] selection:bg-[#FFD7DB]">
+    <main className="min-h-screen bg-[#FCE3E7] text-[#6A4C59] selection:bg-[#E8DDF0]">
       <SiteHeader />
 
-      <section className="relative grid min-h-[calc(100svh-6.5rem)] overflow-hidden border-b border-[#7A263A]/15 bg-[#FAF7EA] lg:grid-cols-[0.92fr_1.08fr]">
+      <section className="relative grid min-h-[calc(100svh-6.5rem)] overflow-hidden border-b border-[#7A263A]/15 bg-[#FCE3E7] lg:grid-cols-[0.92fr_1.08fr]">
         <div className="order-2 flex flex-col justify-between px-5 py-12 sm:px-8 lg:order-1 lg:px-14 lg:py-16">
           <p className="text-[0.6rem] tracking-[0.2em] text-[#7A263A]">LA PREMIÈRE CONFIDENCE — LANCEMENT 2027</p>
           <div className="my-12 lg:my-auto">
@@ -63,7 +72,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-t border-[#7A263A]/15 px-5 py-16 sm:px-8 sm:py-24">
+      <section className="border-t border-[#7A263A]/15 bg-[#FCE3E7] px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[0.78fr_1.22fr] md:gap-20">
           <div><p className="text-[0.62rem] tracking-[0.2em] text-[#7A263A]">LA MAISON</p><p className="mt-4 font-brand text-5xl text-[#7A263A]">ÉMÉLYS</p></div>
           <div>
@@ -78,7 +87,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-y border-[#7A263A]/15 bg-[#FFD7DB]/25 px-5 py-16 sm:px-8 sm:py-24">
+      <section className="border-y border-[#7A263A]/15 bg-[#E8DDF0] px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[0.65fr_1.35fr] md:gap-20">
           <div className="justify-self-center text-center"><SwanSeal /><p className="-mt-3 font-brand text-4xl text-[#7A263A]">le cygne</p></div>
           <div>
@@ -90,7 +99,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="px-5 py-16 sm:px-8 sm:py-24">
+      <section className="bg-[#FCE3E7] px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-6xl">
           <p className="text-[0.62rem] tracking-[0.2em] text-[#7A263A]">LES RITUELS ÉMÉLYS</p>
           <h2 className="mt-5 max-w-2xl font-display text-[clamp(3rem,6vw,5.8rem)] leading-[0.84] tracking-[-0.055em]">Porter le temps autrement.</h2>
@@ -112,7 +121,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-b border-[#7A263A]/15 px-5 py-16 sm:px-8 sm:py-24">
+      <section className="border-b border-[#7A263A]/15 bg-[#FCE3E7] px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-6xl"><p className="text-[0.62rem] tracking-[0.2em] text-[#7A263A]">CARNET DE LA MAISON</p>
           <div className="mt-8 grid border-y border-[#7A263A]/18 md:grid-cols-3">
             {["Une maison, pas un simple vestiaire.", "Le confort peut être très habillé.", "Le lancement sera une première confidence."].map((title, index) => <article key={title} className="border-b border-[#7A263A]/18 py-7 last:border-b-0 md:border-b-0 md:border-r md:px-7 md:first:pl-0 md:last:border-r-0"><p className="text-[0.6rem] tracking-[0.16em] text-[#7A263A]">NOTE 0{index + 1}</p><h3 className="mt-4 font-display text-3xl leading-[0.92]">{title}</h3><p className="mt-4 text-sm leading-6 text-[#6A4C59]/72">{index === 0 ? "ÉMÉLYS se construit avec lenteur, afin que chaque détail ait une raison d’être." : index === 1 ? "La douceur est envisagée comme une allure : vivante, précise et complètement assumée." : "La liste de la maison recevra les nouvelles, les détails et les premières invitations."}</p></article>)}
@@ -120,17 +129,22 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-y border-[#7A263A]/15 bg-[#FFD7DB]/28 px-5 py-16 sm:px-8 lg:py-20">
+      <section className="border-y border-[#7A263A]/15 bg-[#F3CDD4] px-5 py-16 sm:px-8 lg:py-20">
         <div className="mx-auto max-w-2xl text-center">
           <p className="font-brand text-4xl text-[#7A263A]">une première confidence</p>
-          <h2 className="mt-3 font-display text-5xl leading-[0.9] sm:text-6xl">Réserve ta place.</h2>
-          <p className="mt-4 font-display text-xl">Sois la première informée du lancement.</p>
-          <form onSubmit={handleSubmit} className="mx-auto mt-8 flex max-w-lg flex-col gap-3 sm:flex-row">
-            <label className="sr-only" htmlFor="waitlist-email">Adresse e-mail</label>
-            <input id="waitlist-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="votre@email.com" required autoComplete="email" className="min-h-12 flex-1 border border-[#7A263A]/30 bg-[#FAF7EA] px-4 text-center text-sm outline-none placeholder:text-[#6A4C59]/45 focus:border-[#7A263A] sm:text-left" />
-            <button type="submit" disabled={joinWaitlist.isPending} className="min-h-12 bg-[#7A263A] px-6 text-sm text-[#FAF7EA] disabled:opacity-70"><span className={joinWaitlist.isPending ? "opacity-60" : ""}>Je réserve ma place</span></button>
+          <h2 className="mt-3 font-display text-5xl leading-[0.9] sm:text-6xl">Rejoins la liste.</h2>
+          <p className="mt-4 font-display text-xl">C’est gratuit. Aucun paiement, aucune obligation.</p>
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#6A4C59]/75">Tes réponses aideront la maison à imaginer la première collection et à préparer les bonnes quantités pour le lancement.</p>
+          <form onSubmit={handleSubmit} className="mx-auto mt-8 grid max-w-xl gap-3 text-left sm:grid-cols-2">
+            <label><span className="mb-1.5 block text-[0.62rem] tracking-[0.14em] text-[#7A263A]">PRÉNOM</span><input type="text" value={firstName} onChange={(event) => setFirstName(event.target.value)} placeholder="Votre prénom" required autoComplete="given-name" className="min-h-12 w-full border border-[#7A263A]/30 bg-[#FFF6F5] px-4 text-sm outline-none placeholder:text-[#6A4C59]/45 focus:border-[#7A263A]" /></label>
+            <label><span className="mb-1.5 block text-[0.62rem] tracking-[0.14em] text-[#7A263A]">E-MAIL</span><input id="waitlist-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="votre@email.com" required autoComplete="email" className="min-h-12 w-full border border-[#7A263A]/30 bg-[#FFF6F5] px-4 text-sm outline-none placeholder:text-[#6A4C59]/45 focus:border-[#7A263A]" /></label>
+            <label className="sm:col-span-2"><span className="mb-1.5 block text-[0.62rem] tracking-[0.14em] text-[#7A263A]">QUELLE COULEUR / PERSONNALITÉ TE REPRÉSENTE LE PLUS ?</span><select value={colorPersona} onChange={(event) => setColorPersona(event.target.value as ColorPersona)} className="min-h-12 w-full border border-[#7A263A]/30 bg-[#FFF6F5] px-4 text-sm outline-none focus:border-[#7A263A]">{colorPersonas.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
+            <label><span className="mb-1.5 block text-[0.62rem] tracking-[0.14em] text-[#7A263A]">TAILLE HABITUELLE</span><select value={size} onChange={(event) => setSize(event.target.value as Size)} className="min-h-12 w-full border border-[#7A263A]/30 bg-[#FFF6F5] px-4 text-sm outline-none focus:border-[#7A263A]">{sizes.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
+            <div className="hidden sm:block" aria-hidden="true" />
+            <button type="submit" disabled={joinWaitlist.isPending} className="sm:col-span-2 min-h-12 bg-[#7A263A] px-6 text-sm text-[#FFF6F5] transition-colors hover:bg-[#972A46] disabled:opacity-70"><span className={joinWaitlist.isPending ? "opacity-60" : ""}>Rejoindre la liste</span></button>
           </form>
           <p className="mt-3 min-h-5 text-sm text-[#6A4C59]/75" role="status" aria-live="polite">{feedback}</p>
+          <p className="mt-2 text-[0.68rem] leading-5 text-[#6A4C59]/65">Vos informations servent uniquement à planifier notre première collection et à vous tenir informée. Elles ne seront jamais partagées ni vendues.</p>
         </div>
       </section>
       <SiteFooter />
