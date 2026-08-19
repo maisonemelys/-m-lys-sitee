@@ -75,3 +75,9 @@
 - [x] Add a layered pink-envelope composition, a bordeaux seal, and a restrained Coming Soon mark to the welcome e-mail.
 - [x] Preserve the approved welcome copy, personalisation, link, and mobile-friendly e-mail compatibility through the embellishment.
 - [x] Verify the enriched e-mail rendering and automated delivery path before saving the update.
+- [x] Reduce the public homepage to an ÉMÉLYS story, an exclusive limited-availability promise, and one private-list action.
+- [x] Preserve the existing ÉMÉLYS logo and rose/ivory/bordeaux palette while applying an original invitation, lace, envelope, and seal direction.
+- [x] Rebuild the client welcome e-mail as an ÉMÉLYS private invitation with refined paper and envelope details, without third-party branding.
+- [x] Re-test the free pre-reservation, responsive mobile layout, personalised confirmation, and transactional welcome delivery.
+- [x] Add explicit original envelope, lace, and seal details to the public invitation and verify their mobile rendering.
+- [x] Verify the latest welcome e-mail template through a provider test delivery without affecting real waitlist data.

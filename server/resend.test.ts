@@ -20,9 +20,10 @@ describe("ÉMÉLYS pre-reservation email", () => {
     expect(email.html).toContain("des nouveautés sur la collection, et des coulisses de sa création.");
     expect(email.html).toContain("@maison.emelys");
     expect(email.html).toContain("COMING SOON");
-    expect(email.html).toContain("CORRESPONDANCE PRIVÉE");
+    expect(email.html).toContain("INVITATION PRIVÉE");
+    expect(email.html).toContain("Vous êtes invitée.");
     expect(email.html).toContain("À OUVRIR AVEC PATIENCE");
-    expect(email.html).toContain("width=\"64\" height=\"64\"");
+    expect(email.html).toContain("width=\"72\" height=\"72\"");
   });
 
   it("submits the expected Resend payload without exposing configuration", async () => {
