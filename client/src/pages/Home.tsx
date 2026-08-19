@@ -51,7 +51,7 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FCE3E7] text-[#6A4C59] selection:bg-[#E8DDF0]">
+    <main className="emelys-paper min-h-screen text-[#6A4C59] selection:bg-[#E8DDF0]">
       <SiteHeader />
 
       <section className="relative grid min-h-[calc(100svh-6.5rem)] overflow-hidden border-b border-[#7A263A]/15 bg-[#FCE3E7] lg:grid-cols-[0.92fr_1.08fr]">
@@ -129,7 +129,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-y border-[#7A263A]/15 bg-[#F3CDD4] px-5 py-16 sm:px-8 lg:py-20">
+      <section id="liste" className="border-y border-[#7A263A]/15 bg-[#F3CDD4] px-5 py-16 sm:px-8 lg:py-20">
         <div className="mx-auto max-w-2xl text-center">
           <p className="font-brand text-4xl text-[#7A263A]">une première confidence</p>
           <h2 className="mt-3 font-display text-5xl leading-[0.9] sm:text-6xl">Rejoins la liste.</h2>

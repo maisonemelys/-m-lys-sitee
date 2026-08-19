@@ -62,3 +62,13 @@
 - [x] Display the exact requested personalised confirmation message and confidentiality statement below the public form.
 - [x] Verify the total, distribution by size, distribution by color/personality, CSV output, duplicate behavior, and owner-only dashboard.
 - [x] Provide verified step-by-step instructions for connecting maisonemelys.com from Spaceship to the existing Manus site without changing the site or adding another host.
+- [x] Rework the ÉMÉLYS public experience into an original vintage coquette direction, with powder pink, soft ivory, and restrained bordeaux details.
+- [x] Replace the current mobile navigation with an editorial full-screen menu inspired by the supplied reference’s hierarchy, without reproducing its branding or commerce features.
+- [x] Preserve ÉMÉLYS pages, the free pre-reservation flow, protected administration, and social links through the visual refactor.
+- [x] Replace the Resend welcome e-mail copy with the exact French message supplied by the owner and retain first-name personalisation.
+- [x] Send one owner-approved test e-mail, then verify the message payload, personalisation, mobile presentation, and existing waitlist flows.
+- [x] Translate the supplied rose-papeterie references into an original ÉMÉLYS e-mail card without reproducing their third-party logos or text.
+- [x] Add contact@maisonemelys.com as a visible mailto contact alongside the public social links.
+- [x] Send the explicitly authorised personalised welcome e-mail test to contact@maisonemelys.com and record the delivery acceptance result.
+- [x] Re-verify the protected owner dashboard after the visual refactor.
+- [x] Re-send the exact welcome copy after the final text-only card adjustment and record Resend acceptance.

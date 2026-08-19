@@ -11,11 +11,14 @@ describe("ÉMÉLYS pre-reservation email", () => {
 
   it("creates a personalised and safely escaped message", () => {
     const email = buildPreReservationEmail(signup);
+    const expectedText = "Merci Élise <3 — tu fais maintenant partie de l'histoire ÉMÉLYS.\n\nDepuis plusieurs mois, je construis cette maison en silence, avec patience. Tu seras la première informée du lancement, des nouveautés sur la collection, et des coulisses de sa création.\n\nEn attendant, suis le voyage sur Instagram : @maison.emelys\n\nÀ très bientôt,\nMaison ÉMÉLYS\nLe cliché nous va si bien.";
 
-    expect(email.subject).toContain("Élise <3");
-    expect(email.text).toContain("Rose Charlotte — romantique");
+    expect(email.subject).toBe("Bienvenue dans l'univers ÉMÉLYS");
+    expect(email.text).toBe(expectedText);
     expect(email.html).toContain("Élise &lt;3");
-    expect(email.html).toContain("Tu seras la première informée du lancement.");
+    expect(email.html).toContain("@maison.emelys");
+    expect(email.html).not.toContain("PARISIAN LOUNGEWEAR");
+    expect(email.html).not.toContain("✦");
   });
 
   it("submits the expected Resend payload without exposing configuration", async () => {

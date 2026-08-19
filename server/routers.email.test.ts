@@ -45,3 +45,20 @@ describe("waitlist.join email delivery", () => {
     expect(mocks.sendPreReservationEmail).not.toHaveBeenCalled();
   });
 });
+
+describe("owner waitlist dashboard access", () => {
+  it("returns the protected list and demand summaries to the owner", async () => {
+    const rows = [{ id: 1, firstName: "Élise", email: "elise@example.com", size: "M", colorPersona: "Rose Charlotte — romantique", createdAt: new Date() }];
+    const summary = { bySize: [{ label: "M", count: 1 }], byColorPersona: [{ label: "Rose Charlotte — romantique", count: 1 }] };
+    mocks.listWaitlistSignups.mockResolvedValue(rows);
+    mocks.getWaitlistDemandSummary.mockResolvedValue(summary);
+    const caller = appRouter.createCaller({
+      user: { id: 1, openId: "owner", email: "contact@maisonemelys.com", name: "ÉMÉLYS", loginMethod: "manus", role: "admin", createdAt: new Date(), updatedAt: new Date(), lastSignedIn: new Date() },
+      req: {} as never,
+      res: {} as never,
+    });
+
+    await expect(caller.waitlist.list()).resolves.toEqual(rows);
+    await expect(caller.waitlist.demandSummary()).resolves.toEqual(summary);
+  });
+});

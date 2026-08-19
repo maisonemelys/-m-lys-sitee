@@ -160,6 +160,15 @@
 }
 
 @layer components {
+  .emelys-paper {
+    background-color: #FCE3E7;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgb(255 255 255 / 38%) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 76% 48%, rgb(122 38 58 / 6%) 0 1px, transparent 1.5px),
+      linear-gradient(115deg, rgb(255 255 255 / 22%), transparent 36%, rgb(255 255 255 / 14%));
+    background-size: 19px 19px, 29px 29px, 100% 100%;
+  }
+
   /**
    * Custom container utility that centers content and adds responsive padding.
    *
