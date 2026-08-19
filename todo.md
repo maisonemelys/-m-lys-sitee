@@ -108,8 +108,10 @@
 - [x] Explain the recommended manual migration path in simple language before the user changes DNS or cancels the existing hosting.
 - [x] Guide the user step by step through manually placing the complete current ÉMÉLYS project in GitHub before any Vercel action.
 - [x] Deliver a practical manual GitHub-to-Vercel-to-Spaceship checklist that keeps the current hosting active until the new form and e-mail flows are verified.
-- [ ] Export the complete, current ÉMÉLYS project to the user’s GitHub repository and verify the remote result.
-- [ ] Connect the local ÉMÉLYS project to the newly created private GitHub repository and push the validated source code.
-- [ ] Explain the temporary export-key cleanup and then prepare the GitHub project for a safe Vercel deployment with maisonemelys.com.
-- [ ] Prepare a Vercel-compatible Express entrypoint, static-asset delivery, and configuration documentation while preserving the existing Manus deployment.
-- [ ] Document the external database, Resend and admin-auth requirements that must be supplied before the Vercel form can go live.
+- [x] Export the complete, current ÉMÉLYS project to the user’s GitHub repository and verify the remote result.
+- [x] Connect the local ÉMÉLYS project to the newly created GitHub repository and push the validated source code.
+- [ ] Remove the temporary repository-only export key after the user confirms the security cleanup.
+- [x] Prepare a Vercel-compatible Express entrypoint, static-asset delivery, and configuration documentation while preserving the existing Manus deployment.
+- [x] Document the external database, Resend and admin-auth requirements that must be supplied before the Vercel form can go live.
+- [ ] Connect the updated GitHub repository to Vercel, configure the external runtime values, and test the production waitlist before changing maisonemelys.com DNS.
+- [ ] Confirm the optimized Vercel logo assets can be included in a successful checkpoint without a large-file error.
