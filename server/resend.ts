@@ -6,6 +6,9 @@ export type PreReservationEmailInput = {
 };
 
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
+type EmailConfig = { apiKey?: string; from?: string; fetchImpl?: FetchLike };
+
+export const OWNER_ALERT_EMAIL = "contact@maisonemelys.com";
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>'"]/g, (character) => ({
@@ -27,10 +30,21 @@ export function buildPreReservationEmail(input: PreReservationEmailInput) {
   };
 }
 
-export async function sendPreReservationEmail(
-  input: PreReservationEmailInput,
-  config: { apiKey?: string; from?: string; fetchImpl?: FetchLike } = {},
-) {
+export function buildOwnerPreReservationAlert(input: PreReservationEmailInput, createdAt = new Date()) {
+  const firstName = escapeHtml(input.firstName.trim());
+  const email = escapeHtml(input.email.trim().toLowerCase());
+  const size = escapeHtml(input.size);
+  const colorPersona = escapeHtml(input.colorPersona);
+  const timestamp = createdAt.toISOString();
+
+  return {
+    subject: `Nouvelle pré-réservation ÉMÉLYS — ${input.size} · ${input.colorPersona}`,
+    text: `Nouvelle pré-réservation gratuite ÉMÉLYS\n\nPrénom : ${input.firstName.trim()}\nE-mail : ${input.email.trim().toLowerCase()}\nTaille habituelle : ${input.size}\nCouleur / personnalité : ${input.colorPersona}\nInscrite le : ${timestamp}\n\nCette alerte est réservée à la planification interne de la première collection.`,
+    html: `<!doctype html><html lang="fr"><body style="margin:0;background:#FAF7EA;color:#6A4C59;font-family:Georgia,'Times New Roman',serif;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#FAF7EA;"><tr><td style="padding:28px 14px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:#FDF8ED;border:1px solid #7A263A;"><tr><td style="padding:8px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#F8E6E9;border:1px solid #D19AA8;"><tr><td style="padding:30px 30px 26px;text-align:center;"><p style="margin:0;color:#7A263A;font-family:Arial,sans-serif;font-size:10px;letter-spacing:2.3px;">ÉMÉLYS — SUIVI INTERNE</p><h1 style="margin:15px 0 0;color:#7A263A;font-size:30px;font-weight:400;line-height:1.15;">Nouvelle pré-réservation</h1><div style="height:1px;max-width:300px;margin:22px auto 0;background:#A96579;"></div><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:22px;text-align:left;border-top:1px solid #D19AA8;border-bottom:1px solid #D19AA8;"><tr><td style="padding:14px 0;border-bottom:1px solid #D19AA8;"><p style="margin:0 0 4px;color:#7A263A;font-family:Arial,sans-serif;font-size:9px;letter-spacing:1.6px;">PRÉNOM</p><p style="margin:0;font-size:16px;">${firstName}</p></td></tr><tr><td style="padding:14px 0;border-bottom:1px solid #D19AA8;"><p style="margin:0 0 4px;color:#7A263A;font-family:Arial,sans-serif;font-size:9px;letter-spacing:1.6px;">E-MAIL</p><p style="margin:0;font-size:16px;"><a href="mailto:${email}" style="color:#6A4C59;text-decoration:underline;">${email}</a></p></td></tr><tr><td style="padding:14px 0;border-bottom:1px solid #D19AA8;"><p style="margin:0 0 4px;color:#7A263A;font-family:Arial,sans-serif;font-size:9px;letter-spacing:1.6px;">TAILLE HABITUELLE</p><p style="margin:0;font-size:16px;">${size}</p></td></tr><tr><td style="padding:14px 0;border-bottom:1px solid #D19AA8;"><p style="margin:0 0 4px;color:#7A263A;font-family:Arial,sans-serif;font-size:9px;letter-spacing:1.6px;">COULEUR / PERSONNALITÉ</p><p style="margin:0;font-size:16px;">${colorPersona}</p></td></tr><tr><td style="padding:14px 0;"><p style="margin:0 0 4px;color:#7A263A;font-family:Arial,sans-serif;font-size:9px;letter-spacing:1.6px;">INSCRITE LE</p><p style="margin:0;font-size:16px;">${timestamp}</p></td></tr></table><p style="margin:22px 0 0;font-size:13px;line-height:1.55;">Pré-réservation gratuite — donnée réservée à la planification interne de la première collection.</p></td></tr></table></td></tr></table></td></tr></table></body></html>`,
+  };
+}
+
+async function sendEmail(to: string, content: { subject: string; text: string; html: string }, config: EmailConfig) {
   const apiKey = config.apiKey ?? process.env.RESEND_API_KEY;
   const from = config.from ?? process.env.EMAIL_FROM;
   const fetchImpl = config.fetchImpl ?? fetch;
@@ -39,7 +53,6 @@ export async function sendPreReservationEmail(
     throw new Error("Resend email configuration is incomplete");
   }
 
-  const content = buildPreReservationEmail(input);
   const response = await fetchImpl("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -48,7 +61,7 @@ export async function sendPreReservationEmail(
     },
     body: JSON.stringify({
       from,
-      to: input.email.trim().toLowerCase(),
+      to,
       subject: content.subject,
       html: content.html,
       text: content.text,
@@ -61,4 +74,18 @@ export async function sendPreReservationEmail(
   }
 
   return response.json() as Promise<{ id: string }>;
+}
+
+export async function sendPreReservationEmail(
+  input: PreReservationEmailInput,
+  config: EmailConfig = {},
+) {
+  return sendEmail(input.email.trim().toLowerCase(), buildPreReservationEmail(input), config);
+}
+
+export async function sendOwnerPreReservationAlert(
+  input: PreReservationEmailInput,
+  config: EmailConfig & { to?: string; createdAt?: Date } = {},
+) {
+  return sendEmail(config.to ?? OWNER_ALERT_EMAIL, buildOwnerPreReservationAlert(input, config.createdAt), config);
 }

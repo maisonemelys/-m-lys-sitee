@@ -75,3 +75,9 @@
 - [x] Add a layered pink-envelope composition, a bordeaux seal, and a restrained Coming Soon mark to the welcome e-mail.
 - [x] Preserve the approved welcome copy, personalisation, link, and mobile-friendly e-mail compatibility through the embellishment.
 - [x] Verify the enriched e-mail rendering and automated delivery path before saving the update.
+- [x] Preserve the current ÉMÉLYS wordmark and monogram while adding original vintage correspondence details to the public pages.
+- [x] Create a private owner alert sent to contact@maisonemelys.com for each new pre-reservation, including first name, e-mail, size, color/personality, and timestamp.
+- [x] Ensure an updated duplicate record neither sends a second welcome e-mail nor a second owner alert.
+- [x] Enhance the public waitlist and editorial rhythm with mobile-first envelope, seal, label, and Coming Soon details without using third-party reference imagery.
+- [x] Add automated coverage for the private alert, duplicate guard, welcome delivery, owner dashboard, and public responsive presentation.
+- [x] Add a responsive layout contract test for the public envelope invitation and its mobile-first form.

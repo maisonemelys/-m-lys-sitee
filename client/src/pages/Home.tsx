@@ -129,22 +129,33 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="liste" className="border-y border-[#7A263A]/15 bg-[#F3CDD4] px-5 py-16 sm:px-8 lg:py-20">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="font-brand text-4xl text-[#7A263A]">une première confidence</p>
+      <section id="liste" className="relative overflow-hidden border-y border-[#7A263A]/15 bg-[#F3CDD4] px-5 py-16 sm:px-8 lg:py-24">
+        <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-9 h-52 w-52 rotate-45 border border-[#7A263A]/15 bg-[#FCE3E7]/55" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 bottom-8 h-48 w-48 rotate-45 border border-[#7A263A]/15 bg-[#FAF7EA]/55" />
+        <div className="emelys-invitation relative mx-auto max-w-3xl px-4 py-9 text-center sm:px-9 sm:py-12">
+          <div className="mx-auto inline-flex bg-[#7A263A] px-5 py-2.5 text-[0.6rem] tracking-[0.2em] text-[#FAF7EA]">COMING SOON</div>
+          <p className="mt-7 text-[0.6rem] tracking-[0.22em] text-[#7A263A]">MAISON ÉMÉLYS — INVITATION PRIVÉE</p>
+          <div className="mx-auto mt-5 flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#7A263A] bg-[#7A263A] p-3">
+            <img src="/manus-storage/emelys-em-monogram-clean_aa14e733.png" alt="" className="h-full w-full object-contain brightness-0 invert" />
+          </div>
+          <div className="mx-auto mt-6 h-px max-w-sm bg-[#7A263A]/65" />
+          <p className="mt-7 font-brand text-4xl text-[#7A263A] sm:text-5xl">une première confidence</p>
           <h2 className="mt-3 font-display text-5xl leading-[0.9] sm:text-6xl">Rejoins la liste.</h2>
           <p className="mt-4 font-display text-xl">C’est gratuit. Aucun paiement, aucune obligation.</p>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#6A4C59]/75">Tes réponses aideront la maison à imaginer la première collection et à préparer les bonnes quantités pour le lancement.</p>
-          <form onSubmit={handleSubmit} className="mx-auto mt-8 grid max-w-xl gap-3 text-left sm:grid-cols-2">
-            <label><span className="mb-1.5 block text-[0.62rem] tracking-[0.14em] text-[#7A263A]">PRÉNOM</span><input type="text" value={firstName} onChange={(event) => setFirstName(event.target.value)} placeholder="Votre prénom" required autoComplete="given-name" className="min-h-12 w-full border border-[#7A263A]/30 bg-[#FFF6F5] px-4 text-sm outline-none placeholder:text-[#6A4C59]/45 focus:border-[#7A263A]" /></label>
-            <label><span className="mb-1.5 block text-[0.62rem] tracking-[0.14em] text-[#7A263A]">E-MAIL</span><input id="waitlist-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="votre@email.com" required autoComplete="email" className="min-h-12 w-full border border-[#7A263A]/30 bg-[#FFF6F5] px-4 text-sm outline-none placeholder:text-[#6A4C59]/45 focus:border-[#7A263A]" /></label>
-            <label className="sm:col-span-2"><span className="mb-1.5 block text-[0.62rem] tracking-[0.14em] text-[#7A263A]">QUELLE COULEUR / PERSONNALITÉ TE REPRÉSENTE LE PLUS ?</span><select value={colorPersona} onChange={(event) => setColorPersona(event.target.value as ColorPersona)} className="min-h-12 w-full border border-[#7A263A]/30 bg-[#FFF6F5] px-4 text-sm outline-none focus:border-[#7A263A]">{colorPersonas.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
-            <label><span className="mb-1.5 block text-[0.62rem] tracking-[0.14em] text-[#7A263A]">TAILLE HABITUELLE</span><select value={size} onChange={(event) => setSize(event.target.value as Size)} className="min-h-12 w-full border border-[#7A263A]/30 bg-[#FFF6F5] px-4 text-sm outline-none focus:border-[#7A263A]">{sizes.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
-            <div className="hidden sm:block" aria-hidden="true" />
-            <button type="submit" disabled={joinWaitlist.isPending} className="sm:col-span-2 min-h-12 bg-[#7A263A] px-6 text-sm text-[#FFF6F5] transition-colors hover:bg-[#972A46] disabled:opacity-70"><span className={joinWaitlist.isPending ? "opacity-60" : ""}>Rejoindre la liste</span></button>
-          </form>
+          <div className="mt-8 border border-[#7A263A]/30 bg-[#FCE3E7]/85 p-4 text-left sm:p-6">
+            <form onSubmit={handleSubmit} className="mx-auto grid max-w-xl gap-3 sm:grid-cols-2">
+              <label><span className="mb-1.5 block text-[0.62rem] tracking-[0.14em] text-[#7A263A]">PRÉNOM</span><input type="text" value={firstName} onChange={(event) => setFirstName(event.target.value)} placeholder="Votre prénom" required autoComplete="given-name" className="min-h-12 w-full border border-[#7A263A]/30 bg-[#FFF6F5] px-4 text-sm outline-none placeholder:text-[#6A4C59]/45 focus:border-[#7A263A]" /></label>
+              <label><span className="mb-1.5 block text-[0.62rem] tracking-[0.14em] text-[#7A263A]">E-MAIL</span><input id="waitlist-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="votre@email.com" required autoComplete="email" className="min-h-12 w-full border border-[#7A263A]/30 bg-[#FFF6F5] px-4 text-sm outline-none placeholder:text-[#6A4C59]/45 focus:border-[#7A263A]" /></label>
+              <label className="sm:col-span-2"><span className="mb-1.5 block text-[0.62rem] tracking-[0.14em] text-[#7A263A]">QUELLE COULEUR / PERSONNALITÉ TE REPRÉSENTE LE PLUS ?</span><select value={colorPersona} onChange={(event) => setColorPersona(event.target.value as ColorPersona)} className="min-h-12 w-full border border-[#7A263A]/30 bg-[#FFF6F5] px-4 text-sm outline-none focus:border-[#7A263A]">{colorPersonas.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
+              <label><span className="mb-1.5 block text-[0.62rem] tracking-[0.14em] text-[#7A263A]">TAILLE HABITUELLE</span><select value={size} onChange={(event) => setSize(event.target.value as Size)} className="min-h-12 w-full border border-[#7A263A]/30 bg-[#FFF6F5] px-4 text-sm outline-none focus:border-[#7A263A]">{sizes.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
+              <div className="hidden sm:block" aria-hidden="true" />
+              <button type="submit" disabled={joinWaitlist.isPending} className="sm:col-span-2 min-h-12 bg-[#7A263A] px-6 text-sm text-[#FFF6F5] transition-colors hover:bg-[#972A46] disabled:opacity-70"><span className={joinWaitlist.isPending ? "opacity-60" : ""}>Rejoindre la liste</span></button>
+            </form>
+          </div>
           <p className="mt-3 min-h-5 text-sm text-[#6A4C59]/75" role="status" aria-live="polite">{feedback}</p>
-          <p className="mt-2 text-[0.68rem] leading-5 text-[#6A4C59]/65">Vos informations servent uniquement à planifier notre première collection et à vous tenir informée. Elles ne seront jamais partagées ni vendues.</p>
+          <p className="mx-auto mt-2 max-w-xl text-[0.68rem] leading-5 text-[#6A4C59]/65">Vos informations servent uniquement à planifier notre première collection et à vous tenir informée. Elles ne seront jamais partagées ni vendues.</p>
+          <p className="mt-6 text-[0.56rem] tracking-[0.19em] text-[#7A263A]/75">À OUVRIR AVEC PATIENCE</p>
         </div>
       </section>
       <SiteFooter />

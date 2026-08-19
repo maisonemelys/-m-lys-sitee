@@ -5,7 +5,7 @@ import { createWaitlistSignup, getWaitlistDemandSummary, listWaitlistSignups } f
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
-import { sendPreReservationEmail } from "./resend";
+import { sendOwnerPreReservationAlert, sendPreReservationEmail } from "./resend";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -34,12 +34,20 @@ export const appRouter = router({
         let emailStatus: "sent" | "unavailable" | "not-applicable" = "not-applicable";
 
         if (signup.status === "created") {
-          try {
-            await sendPreReservationEmail(input);
+          const [welcomeResult, ownerAlertResult] = await Promise.allSettled([
+            sendPreReservationEmail(input),
+            sendOwnerPreReservationAlert(input),
+          ]);
+
+          if (welcomeResult.status === "fulfilled") {
             emailStatus = "sent";
-          } catch (error) {
+          } else {
             emailStatus = "unavailable";
-            console.error("[Waitlist] Confirmation email could not be sent:", error);
+            console.error("[Waitlist] Confirmation email could not be sent:", welcomeResult.reason);
+          }
+
+          if (ownerAlertResult.status === "rejected") {
+            console.error("[Waitlist] Owner notification could not be sent:", ownerAlertResult.reason);
           }
         }
 

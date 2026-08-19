@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => ({
   getWaitlistDemandSummary: vi.fn(),
   listWaitlistSignups: vi.fn(),
   sendPreReservationEmail: vi.fn(),
+  sendOwnerPreReservationAlert: vi.fn(),
 }));
 
 vi.mock("./db", () => ({
@@ -15,6 +16,7 @@ vi.mock("./db", () => ({
 
 vi.mock("./resend", () => ({
   sendPreReservationEmail: mocks.sendPreReservationEmail,
+  sendOwnerPreReservationAlert: mocks.sendOwnerPreReservationAlert,
 }));
 
 import { appRouter } from "./routers";
@@ -30,19 +32,23 @@ describe("waitlist.join email delivery", () => {
   it("sends the confirmation only for a newly created sign-up", async () => {
     mocks.createWaitlistSignup.mockResolvedValue({ status: "created" });
     mocks.sendPreReservationEmail.mockResolvedValue({ id: "email_123" });
+    mocks.sendOwnerPreReservationAlert.mockResolvedValue({ id: "email_456" });
     const caller = appRouter.createCaller({ user: null, req: {} as never, res: {} as never });
 
     await expect(caller.waitlist.join(input)).resolves.toEqual({ status: "created", emailStatus: "sent" });
     expect(mocks.sendPreReservationEmail).toHaveBeenCalledWith(input);
+    expect(mocks.sendOwnerPreReservationAlert).toHaveBeenCalledWith(input);
   });
 
   it("does not send a second confirmation when an existing sign-up is updated", async () => {
     mocks.createWaitlistSignup.mockResolvedValue({ status: "updated" });
     mocks.sendPreReservationEmail.mockClear();
+    mocks.sendOwnerPreReservationAlert.mockClear();
     const caller = appRouter.createCaller({ user: null, req: {} as never, res: {} as never });
 
     await expect(caller.waitlist.join(input)).resolves.toEqual({ status: "updated", emailStatus: "not-applicable" });
     expect(mocks.sendPreReservationEmail).not.toHaveBeenCalled();
+    expect(mocks.sendOwnerPreReservationAlert).not.toHaveBeenCalled();
   });
 });
 
