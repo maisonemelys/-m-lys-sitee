@@ -99,3 +99,6 @@
 - [x] Ensure the website presents the official wordmark and ÉM monogram treatment consistently with the supplied reference.
 - [x] Record the anti-spam resend cooldown only after a successful customer-email delivery, then verify retry behavior after a delivery failure.
 - [x] Capture a fresh end-to-end browser verification for a new signup, including the on-page confirmation and exact created/duplicate send behavior.
+- [x] Simplify the public ÉMÉLYS homepage into a clearer, more direct hierarchy with less content and fewer competing sections.
+- [x] Preserve the private-list form, official brand treatment, responsive mobile reading, and essential navigation through the simplification.
+- [x] Verify the streamlined homepage visually and re-run automated checks before delivery.

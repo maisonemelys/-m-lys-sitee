@@ -21,9 +21,8 @@ export default function SiteHeader() {
 
   return (
     <>
-      <div className="bg-[#7A263A] px-4 py-2 text-center text-[0.58rem] tracking-[0.17em] text-[#FAF7EA]">ÉMÉLYS — LA MAISON PRÉPARE SON LANCEMENT 2027</div>
       <header className="sticky top-0 z-30 border-b border-[#7A263A]/15 bg-[#FAF7EA]/95 backdrop-blur-sm">
-        <div className="mx-auto grid h-20 max-w-[1440px] grid-cols-3 items-center px-4 sm:px-8">
+        <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-3 items-center px-4 sm:px-8">
           <button onClick={() => setOpen(true)} className="justify-self-start inline-flex items-center gap-2 text-[0.62rem] tracking-[0.14em] text-[#6A4C59]" aria-label="Ouvrir le menu ÉMÉLYS" aria-expanded={open}>
             <Menu className="h-4 w-4" strokeWidth={1.25} /> <span>MENU</span>
           </button>
