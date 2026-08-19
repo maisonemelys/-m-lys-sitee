@@ -72,3 +72,6 @@
 - [x] Send the explicitly authorised personalised welcome e-mail test to contact@maisonemelys.com and record the delivery acceptance result.
 - [x] Re-verify the protected owner dashboard after the visual refactor.
 - [x] Re-send the exact welcome copy after the final text-only card adjustment and record Resend acceptance.
+- [x] Add a layered pink-envelope composition, a bordeaux seal, and a restrained Coming Soon mark to the welcome e-mail.
+- [x] Preserve the approved welcome copy, personalisation, link, and mobile-friendly e-mail compatibility through the embellishment.
+- [x] Verify the enriched e-mail rendering and automated delivery path before saving the update.

@@ -16,9 +16,13 @@ describe("ÉMÉLYS pre-reservation email", () => {
     expect(email.subject).toBe("Bienvenue dans l'univers ÉMÉLYS");
     expect(email.text).toBe(expectedText);
     expect(email.html).toContain("Élise &lt;3");
+    expect(email.html).toContain("Merci Élise &lt;3 — tu fais maintenant partie de l’histoire <strong>ÉMÉLYS</strong>.");
+    expect(email.html).toContain("des nouveautés sur la collection, et des coulisses de sa création.");
     expect(email.html).toContain("@maison.emelys");
-    expect(email.html).not.toContain("PARISIAN LOUNGEWEAR");
-    expect(email.html).not.toContain("✦");
+    expect(email.html).toContain("COMING SOON");
+    expect(email.html).toContain("CORRESPONDANCE PRIVÉE");
+    expect(email.html).toContain("À OUVRIR AVEC PATIENCE");
+    expect(email.html).toContain("width=\"64\" height=\"64\"");
   });
 
   it("submits the expected Resend payload without exposing configuration", async () => {
