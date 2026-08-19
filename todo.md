@@ -119,3 +119,5 @@
 - [ ] Create and attach a free external Neon database to the Vercel ÉMÉLYS project before deploying the public waitlist.
 - [ ] Migrate the Vercel backend from the current MySQL/TiDB Drizzle dialect to Neon Postgres before using the newly connected `DATABASE_URL`.
 - [ ] Apply a fresh Postgres schema for the ÉMÉLYS waitlist and preserve the existing Manus database as the untouched historical source during migration.
+- [ ] Create a dedicated Resend API key for Vercel and add it securely to the ÉMÉLYS Vercel project without exposing its value.
+- [ ] Corriger le bundle de la fonction API Vercel afin que /api/trpc/waitlist.join charge les routeurs et exécute le flux de pré-réservation.

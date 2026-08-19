@@ -1,8 +1,8 @@
 import { desc, eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { neon } from "@neondatabase/serverless";
-import { InsertUser, WaitlistSignup, users, waitlistSignups } from "../drizzle/schema";
-import { ENV } from './_core/env';
+import { InsertUser, WaitlistSignup, users, waitlistSignups } from "../drizzle/schema.js";
+import { ENV } from "./_core/env.js";
 
 let _db: ReturnType<typeof drizzle> | null = null;
 

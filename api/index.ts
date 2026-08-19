@@ -1,8 +1,8 @@
 import "dotenv/config";
 import express from "express";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
-import { appRouter } from "../server/routers";
-import { createContext } from "../server/_core/context";
+import { appRouter } from "../server/routers.js";
+import { createContext } from "../server/_core/context.js";
 
 // Vercel detects this default Express export as one serverless function.
 // The existing Manus server entrypoint remains unchanged in server/_core/index.ts.
