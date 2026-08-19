@@ -88,3 +88,7 @@
 - [x] Refine the client confirmation as an ÉMÉLYS invitation card with pink-striped correspondence, ivory paper, lace-suggested borders, and an ÉM seal.
 - [x] Preserve the two-email flow: client invitation plus private owner alert with production-planning fields.
 - [x] Verify the refined client invitation, owner alert, and duplicate guard before saving.
+- [x] Diagnose why the client confirmation and owner alert were not received after a real pre-reservation.
+- [x] Verify the delivery configuration and trigger path without changing existing customer records.
+- [x] Verify both recipient paths and report any inbox or spam limitation accurately.
+- [x] Document the Resend acceptance result, inbox/spam limitation, and existing-address duplicate behavior for the owner.
