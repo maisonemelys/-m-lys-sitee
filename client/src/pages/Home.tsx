@@ -81,8 +81,8 @@ export default function Home() {
       <section id="liste" className="bg-[#F3CDD4] px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-2xl border-2 border-[#7A263A]/35 bg-[#FFF6F5] p-2 shadow-[0_0_0_7px_rgba(122,38,58,0.08)]">
           <div className="border border-[#7A263A]/35 px-5 py-8 text-center sm:px-10 sm:py-10">
-            <div className="mb-6 flex items-center justify-between border-y border-dotted border-[#7A263A]/45 py-3 text-[#7A263A]" aria-hidden="true"><span className="text-xs">✦</span><span className="font-brand text-3xl leading-none">ÉM</span><span className="text-xs">✦</span></div>
-            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#7A263A] bg-[#F3CDD4] font-brand text-3xl text-[#7A263A] shadow-[inset_0_0_0_3px_#FFF6F5]" aria-hidden="true">ÉM</div>
+            <div className="mb-6 flex items-center justify-between border-y border-dotted border-[#7A263A]/45 py-3 text-[#7A263A]" aria-hidden="true"><span className="text-xs">✦</span><img src="/manus-storage/emelys-em-monogram-clean_234dd9a4.png" alt="" className="h-10 w-10 object-contain" /><span className="text-xs">✦</span></div>
+            <img src="/manus-storage/emelys-em-monogram-clean_234dd9a4.png" alt="ÉM" className="mx-auto mb-5 h-16 w-16 object-contain" />
             <p className="text-[0.6rem] tracking-[0.2em] text-[#7A263A]">INVITATION PRIVÉE — LANCEMENT 2027</p>
             <h2 className="mt-4 font-display text-5xl leading-[0.88] sm:text-6xl">Restez <em className="font-normal">connectée.</em></h2>
             <p className="mx-auto mt-4 max-w-lg font-display text-xl leading-snug">Inscrivez-vous pour découvrir ÉMÉLYS avant le lancement.</p>
