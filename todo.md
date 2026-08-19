@@ -85,3 +85,6 @@
 - [x] Ensure duplicate updates never trigger a second client welcome e-mail or a second owner alert.
 - [x] Document how the stored subscriber list can support future launch, collection, and editorial communications.
 - [x] Test the client email, owner alert, duplicate protection, and owner dashboard after the change.
+- [x] Refine the client confirmation as an ÉMÉLYS invitation card with pink-striped correspondence, ivory paper, lace-suggested borders, and an ÉM seal.
+- [x] Preserve the two-email flow: client invitation plus private owner alert with production-planning fields.
+- [x] Verify the refined client invitation, owner alert, and duplicate guard before saving.

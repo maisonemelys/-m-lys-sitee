@@ -22,6 +22,8 @@ describe("ÉMÉLYS pre-reservation email", () => {
     expect(email.html).toContain("COMING SOON");
     expect(email.html).toContain("INVITATION PRIVÉE");
     expect(email.html).toContain("Vous êtes invitée.");
+    expect(email.html).toContain("repeating-linear-gradient");
+    expect(email.html).toContain("border:1px dotted #D19AA8");
     expect(email.html).toContain("À OUVRIR AVEC PATIENCE");
     expect(email.html).toContain("width=\"72\" height=\"72\"");
   });
