@@ -21,10 +21,35 @@ export default function Home() {
   const [size, setSize] = useState<Size>("M");
   const [colorPersona, setColorPersona] = useState<ColorPersona>("Rose Charlotte — romantique");
   const [feedback, setFeedback] = useState("");
+  const [resendEmail, setResendEmail] = useState("");
+
+  const resendConfirmation = trpc.waitlist.resendConfirmation.useMutation({
+    onSuccess: (result) => {
+      if (result.status === "sent") {
+        setFeedback("Votre invitation a été renvoyée. Pensez à vérifier votre boîte de réception, vos promotions et vos indésirables.");
+        setResendEmail("");
+      } else if (result.status === "cooldown") {
+        setFeedback("Cette invitation a déjà été renvoyée récemment. Vous pourrez en demander une nouvelle dans quelques jours.");
+        setResendEmail("");
+      } else if (result.status === "unavailable") {
+        setFeedback("Le renvoi est momentanément indisponible. Réessayez dans un instant.");
+      } else {
+        setFeedback("Nous ne retrouvons pas encore cette adresse dans la liste privée.");
+        setResendEmail("");
+      }
+    },
+    onError: () => setFeedback("Le renvoi est momentanément indisponible. Réessayez dans un instant."),
+  });
 
   const joinWaitlist = trpc.waitlist.join.useMutation({
-    onSuccess: () => {
-      setFeedback(`Merci ${firstName} — tu fais maintenant partie de l'histoire ÉMÉLYS. Tu seras la première informée du lancement.`);
+    onSuccess: (result, submitted) => {
+      if (result.status === "updated") {
+        setFeedback("Vos informations ont été actualisées. Souhaitez-vous recevoir à nouveau votre invitation ÉMÉLYS ?");
+        setResendEmail(submitted.email);
+      } else {
+        setFeedback(`Merci ${submitted.firstName} — tu fais maintenant partie de l'histoire ÉMÉLYS. Tu seras la première informée du lancement.`);
+        setResendEmail("");
+      }
       setFirstName("");
       setEmail("");
     },
@@ -34,6 +59,7 @@ export default function Home() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setFeedback("");
+    setResendEmail("");
     joinWaitlist.mutate({ firstName, email, size, colorPersona });
   };
 
@@ -95,6 +121,7 @@ export default function Home() {
               <button type="submit" disabled={joinWaitlist.isPending} className="sm:col-span-2 min-h-12 bg-[#7A263A] px-6 text-sm text-[#FFF6F5] disabled:opacity-70">{joinWaitlist.isPending ? "UN INSTANT…" : "REJOINDRE LA LISTE PRIVÉE"}</button>
             </form>
             <p className="mt-3 min-h-5 text-sm text-[#6A4C59]/75" role="status" aria-live="polite">{feedback}</p>
+            {resendEmail ? <button type="button" onClick={() => resendConfirmation.mutate({ email: resendEmail })} disabled={resendConfirmation.isPending} className="mt-2 text-[0.62rem] tracking-[0.12em] text-[#7A263A] underline underline-offset-4 disabled:opacity-70">{resendConfirmation.isPending ? "RENVOI EN COURS…" : "RENVOYER MON INVITATION PAR E-MAIL"}</button> : null}
             <div className="mt-6 border-t border-dotted border-[#7A263A]/45 pt-4" aria-hidden="true"><span className="text-xs text-[#7A263A]">✦</span></div>
             <p className="mt-2 text-[0.68rem] leading-5 text-[#6A4C59]/65">Vos informations servent uniquement à planifier notre première collection et à vous tenir informée. Elles ne seront jamais partagées ni vendues.</p>
           </div>

@@ -1,7 +1,7 @@
 import { COOKIE_NAME } from "@shared/const";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { createWaitlistSignup, getWaitlistDemandSummary, listWaitlistSignups } from "./db";
+import { createWaitlistSignup, getWaitlistDemandSummary, listWaitlistSignups, markWaitlistConfirmationResent, prepareWaitlistConfirmationResend } from "./db";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
@@ -53,6 +53,21 @@ export const appRouter = router({
         }
 
         return { ...signup, emailStatus, ownerAlertStatus };
+      }),
+    resendConfirmation: publicProcedure
+      .input(z.object({ email: z.string().trim().email("Veuillez saisir une adresse e-mail valide.") }))
+      .mutation(async ({ input }) => {
+        const prepared = await prepareWaitlistConfirmationResend(input.email);
+        if (prepared.status !== "ready") return prepared;
+
+        try {
+          await sendPreReservationEmail(prepared.input);
+          await markWaitlistConfirmationResent(prepared.input.email);
+          return { status: "sent" as const };
+        } catch (error) {
+          console.error("[Waitlist] Requested confirmation email could not be sent:", error);
+          return { status: "unavailable" as const };
+        }
       }),
     list: protectedProcedure.query(async ({ ctx }) => {
       if (ctx.user.role !== "admin") {

@@ -96,6 +96,8 @@ export type PreReservationInput = {
   colorPersona: string;
 };
 
+export const CONFIRMATION_RESEND_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
+
 export async function createWaitlistSignup(input: PreReservationInput) {
   const db = await getDb();
   if (!db) throw new Error("Database unavailable");
@@ -123,6 +125,51 @@ export async function createWaitlistSignup(input: PreReservationInput) {
     emailConsent: true,
   });
   return { status: "created" as const };
+}
+
+export async function prepareWaitlistConfirmationResend(email: string, now = new Date()) {
+  const db = await getDb();
+  if (!db) throw new Error("Database unavailable");
+
+  const normalizedEmail = email.trim().toLowerCase();
+  const existing = await db
+    .select({
+      firstName: waitlistSignups.firstName,
+      email: waitlistSignups.email,
+      size: waitlistSignups.size,
+      colorPersona: waitlistSignups.colorPersona,
+      lastConfirmationResentAt: waitlistSignups.lastConfirmationResentAt,
+    })
+    .from(waitlistSignups)
+    .where(eq(waitlistSignups.email, normalizedEmail))
+    .limit(1);
+
+  const signup = existing[0];
+  if (!signup) return { status: "not-found" as const };
+
+  const lastSentAt = signup.lastConfirmationResentAt?.getTime();
+  if (lastSentAt && now.getTime() - lastSentAt < CONFIRMATION_RESEND_COOLDOWN_MS) {
+    return { status: "cooldown" as const, retryAt: new Date(lastSentAt + CONFIRMATION_RESEND_COOLDOWN_MS) };
+  }
+
+  return {
+    status: "ready" as const,
+    input: {
+      firstName: signup.firstName ?? "",
+      email: signup.email,
+      size: signup.size ?? "",
+      colorPersona: signup.colorPersona ?? "",
+    },
+  };
+}
+
+export async function markWaitlistConfirmationResent(email: string, now = new Date()) {
+  const db = await getDb();
+  if (!db) throw new Error("Database unavailable");
+  await db
+    .update(waitlistSignups)
+    .set({ lastConfirmationResentAt: now })
+    .where(eq(waitlistSignups.email, email.trim().toLowerCase()));
 }
 
 export async function listWaitlistSignups() {

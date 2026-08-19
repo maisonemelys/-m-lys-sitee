@@ -34,6 +34,7 @@ export const waitlistSignups = mysqlTable("waitlistSignups", {
   firstPiece: varchar("firstPiece", { length: 64 }),
   emailConsent: boolean("emailConsent").default(false).notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
+  lastConfirmationResentAt: timestamp("lastConfirmationResentAt"),
 });
 
 export type WaitlistSignup = typeof waitlistSignups.$inferSelect;

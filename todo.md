@@ -93,7 +93,9 @@
 - [x] Verify both recipient paths and report any inbox or spam limitation accurately.
 - [x] Document the Resend acceptance result, inbox/spam limitation, and existing-address duplicate behavior for the owner.
 - [x] Confirm whether the owner’s site submission was handled as an existing-address update rather than a new pre-reservation.
-- [ ] Add an explicit, non-spamming resend path for an existing address when a visitor asks to receive the confirmation again.
-- [ ] Verify that a real site submission shows the correct confirmation state and only sends the intended messages.
+- [x] Add an explicit, non-spamming resend path for an existing address when a visitor asks to receive the confirmation again.
+- [x] Verify that a real site submission shows the correct confirmation state and only sends the intended messages.
 - [x] Add the official ÉMÉLYS medallion monogram, wordmark, and tagline treatment to the client confirmation email without breaking email compatibility.
 - [x] Ensure the website presents the official wordmark and ÉM monogram treatment consistently with the supplied reference.
+- [x] Record the anti-spam resend cooldown only after a successful customer-email delivery, then verify retry behavior after a delivery failure.
+- [x] Capture a fresh end-to-end browser verification for a new signup, including the on-page confirmation and exact created/duplicate send behavior.

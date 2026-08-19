@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   createWaitlistSignup: vi.fn(),
+  prepareWaitlistConfirmationResend: vi.fn(),
+  markWaitlistConfirmationResent: vi.fn(),
   getWaitlistDemandSummary: vi.fn(),
   listWaitlistSignups: vi.fn(),
   sendPreReservationEmail: vi.fn(),
@@ -10,6 +12,8 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("./db", () => ({
   createWaitlistSignup: mocks.createWaitlistSignup,
+  prepareWaitlistConfirmationResend: mocks.prepareWaitlistConfirmationResend,
+  markWaitlistConfirmationResent: mocks.markWaitlistConfirmationResent,
   getWaitlistDemandSummary: mocks.getWaitlistDemandSummary,
   listWaitlistSignups: mocks.listWaitlistSignups,
 }));
@@ -49,6 +53,38 @@ describe("waitlist.join email delivery", () => {
     await expect(caller.waitlist.join(input)).resolves.toEqual({ status: "updated", emailStatus: "not-applicable", ownerAlertStatus: "not-applicable" });
     expect(mocks.sendPreReservationEmail).not.toHaveBeenCalled();
     expect(mocks.sendOwnerPreReservationAlert).not.toHaveBeenCalled();
+  });
+
+  it("renvoie uniquement l’invitation cliente lorsqu’une abonnée existante le demande", async () => {
+    mocks.prepareWaitlistConfirmationResend.mockResolvedValue({ status: "ready", input });
+    mocks.sendPreReservationEmail.mockResolvedValue({ id: "email_789" });
+    mocks.markWaitlistConfirmationResent.mockResolvedValue(undefined);
+    mocks.sendOwnerPreReservationAlert.mockClear();
+    const caller = appRouter.createCaller({ user: null, req: {} as never, res: {} as never });
+
+    await expect(caller.waitlist.resendConfirmation({ email: input.email })).resolves.toEqual({ status: "sent" });
+    expect(mocks.sendPreReservationEmail).toHaveBeenCalledWith(input);
+    expect(mocks.markWaitlistConfirmationResent).toHaveBeenCalledWith(input.email);
+    expect(mocks.sendOwnerPreReservationAlert).not.toHaveBeenCalled();
+  });
+
+  it("respecte le délai anti-spam de renvoi", async () => {
+    mocks.prepareWaitlistConfirmationResend.mockResolvedValue({ status: "cooldown", retryAt: new Date("2026-08-26T12:00:00.000Z") });
+    mocks.sendPreReservationEmail.mockClear();
+    const caller = appRouter.createCaller({ user: null, req: {} as never, res: {} as never });
+
+    await expect(caller.waitlist.resendConfirmation({ email: input.email })).resolves.toMatchObject({ status: "cooldown" });
+    expect(mocks.sendPreReservationEmail).not.toHaveBeenCalled();
+  });
+
+  it("n’installe aucun délai anti-spam lorsque le renvoi échoue", async () => {
+    mocks.prepareWaitlistConfirmationResend.mockResolvedValue({ status: "ready", input });
+    mocks.sendPreReservationEmail.mockRejectedValue(new Error("provider unavailable"));
+    mocks.markWaitlistConfirmationResent.mockClear();
+    const caller = appRouter.createCaller({ user: null, req: {} as never, res: {} as never });
+
+    await expect(caller.waitlist.resendConfirmation({ email: input.email })).resolves.toEqual({ status: "unavailable" });
+    expect(mocks.markWaitlistConfirmationResent).not.toHaveBeenCalled();
   });
 });
 
