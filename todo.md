@@ -102,3 +102,14 @@
 - [x] Simplify the public ÉMÉLYS homepage into a clearer, more direct hierarchy with less content and fewer competing sections.
 - [x] Preserve the private-list form, official brand treatment, responsive mobile reading, and essential navigation through the simplification.
 - [x] Verify the streamlined homepage visually and re-run automated checks before delivery.
+- [x] Provide the Vercel environment-variable requirements for the independent waitlist and Resend email deployment, without exposing secret values.
+- [x] Provide the exact Vercel import settings for the current ÉMÉLYS repository without initiating deployment.
+- [x] Provide a safe, manual GitHub-to-Vercel-to-Spaceship domain guide that distinguishes visual hosting from the existing form, database, and Resend backend.
+- [x] Explain the recommended manual migration path in simple language before the user changes DNS or cancels the existing hosting.
+- [x] Guide the user step by step through manually placing the complete current ÉMÉLYS project in GitHub before any Vercel action.
+- [x] Deliver a practical manual GitHub-to-Vercel-to-Spaceship checklist that keeps the current hosting active until the new form and e-mail flows are verified.
+- [ ] Export the complete, current ÉMÉLYS project to the user’s GitHub repository and verify the remote result.
+- [ ] Connect the local ÉMÉLYS project to the newly created private GitHub repository and push the validated source code.
+- [ ] Explain the temporary export-key cleanup and then prepare the GitHub project for a safe Vercel deployment with maisonemelys.com.
+- [ ] Prepare a Vercel-compatible Express entrypoint, static-asset delivery, and configuration documentation while preserving the existing Manus deployment.
+- [ ] Document the external database, Resend and admin-auth requirements that must be supplied before the Vercel form can go live.

@@ -2,9 +2,9 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 
 const images = [
-  { src: "/manus-storage/emelys-fabric-rolls_af410ca7.jpg", alt: "Rouleaux de tissus rose et ivoire", title: "La palette", text: "Rose tendre, ivoire et transparence : des matières qui gardent la lumière sans jamais la durcir." },
-  { src: "/manus-storage/emelys-satin-atelier_9740d51d.jpg", alt: "Satin rose en cours de confection à la machine", title: "Le geste", text: "Le satin et la confection racontent le temps, la précision et l’attention portée aux détails." },
-  { src: "/manus-storage/emelys-ribbons_b0f2a044.jpg", alt: "Rubans rose et ivoire", title: "La confidence", text: "Rubans, dentelle et petits liens : les détails d’une invitation intime, jamais d’un déguisement." },
+  { src: "/brand/emelys-fabric-rolls.jpg", alt: "Rouleaux de tissus rose et ivoire", title: "La palette", text: "Rose tendre, ivoire et transparence : des matières qui gardent la lumière sans jamais la durcir." },
+  { src: "/brand/emelys-satin-atelier.jpg", alt: "Satin rose en cours de confection à la machine", title: "Le geste", text: "Le satin et la confection racontent le temps, la précision et l’attention portée aux détails." },
+  { src: "/brand/emelys-ribbons.jpg", alt: "Rubans rose et ivoire", title: "La confidence", text: "Rubans, dentelle et petits liens : les détails d’une invitation intime, jamais d’un déguisement." },
 ];
 
 export default function Inspiration() {

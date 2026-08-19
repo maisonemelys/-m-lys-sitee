@@ -11,9 +11,10 @@ const primaryItems = [
 ];
 
 const secondaryItems = [
-  { href: "/compte", label: "Mon espace" },
   { href: "/#liste", label: "La liste privée" },
 ];
+
+const manusAuthEnabled = import.meta.env.VITE_MANUS_AUTH_ENABLED !== "false";
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -39,7 +40,7 @@ export default function SiteHeader() {
                 <X className="h-4 w-4" strokeWidth={1.35} /> FERMER
               </button>
               <div className="flex items-center gap-4 sm:gap-5">
-                <Link href="/compte" onClick={() => setOpen(false)} className="grid h-9 w-8 place-items-center" aria-label="Mon espace"><UserRound className="h-[18px] w-[18px]" strokeWidth={1.2} /></Link>
+                {manusAuthEnabled && <Link href="/compte" onClick={() => setOpen(false)} className="grid h-9 w-8 place-items-center" aria-label="Mon espace"><UserRound className="h-[18px] w-[18px]" strokeWidth={1.2} /></Link>}
                 <a href="https://www.instagram.com/maison.emelys" target="_blank" rel="noreferrer" className="grid h-9 w-8 place-items-center" aria-label="Instagram ÉMÉLYS"><Instagram className="h-[18px] w-[18px]" strokeWidth={1.2} /></a>
                 <Link href="/reseaux" onClick={() => setOpen(false)} className="grid h-9 w-8 place-items-center" aria-label="Journal social"><Heart className="h-[18px] w-[18px]" strokeWidth={1.2} /></Link>
               </div>
@@ -63,6 +64,7 @@ export default function SiteHeader() {
                   <div className="flex items-center gap-3"><Sparkles className="h-4 w-4" strokeWidth={1.2} /><p className="text-[0.6rem] tracking-[0.18em]">LA MAISON À VENIR</p></div>
                   <p className="mt-7 max-w-sm font-display text-3xl leading-[0.92] sm:text-4xl">Une intimité choisie, entre la chambre rose et le Paris des premières heures.</p>
                   <div className="mt-9 space-y-4 border-t border-[#7A263A]/35 pt-6">
+                    {manusAuthEnabled && <Link href="/compte" onClick={() => setOpen(false)} className="mb-4 block text-[0.7rem] tracking-[0.14em] underline decoration-[#7A263A]/55 underline-offset-4">MON ESPACE</Link>}
                     {secondaryItems.map((item) => <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="block text-[0.7rem] tracking-[0.14em] underline decoration-[#7A263A]/55 underline-offset-4">{item.label.toUpperCase()}</Link>)}
                   </div>
                 </div>

@@ -3,9 +3,13 @@ type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 type EmailConfig = { apiKey?: string; from?: string; fetchImpl?: FetchLike };
 
 export const OWNER_ALERT_EMAIL = "contact@maisonemelys.com";
-const BRAND_ORIGIN = "https://emelyslaunch-d6dczbuv.manus.space";
-const WORDMARK_URL = `${BRAND_ORIGIN}/manus-storage/emelys-isolated-wordmark-clean_41c54daa.png`;
-const MONOGRAM_URL = `${BRAND_ORIGIN}/manus-storage/emelys-em-monogram-clean_234dd9a4.png`;
+const publicSiteUrl = process.env.PUBLIC_SITE_URL?.replace(/\/$/, "");
+const WORDMARK_URL = publicSiteUrl
+  ? `${publicSiteUrl}/brand/emelys-isolated-wordmark-clean.png`
+  : "https://emelyslaunch-d6dczbuv.manus.space/manus-storage/emelys-isolated-wordmark-clean_41c54daa.png";
+const MONOGRAM_URL = publicSiteUrl
+  ? `${publicSiteUrl}/brand/emelys-em-monogram-clean.png`
+  : "https://emelyslaunch-d6dczbuv.manus.space/manus-storage/emelys-em-monogram-clean_234dd9a4.png";
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>'"]/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[character] ?? character);

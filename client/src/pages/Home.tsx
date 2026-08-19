@@ -84,7 +84,7 @@ export default function Home() {
 
       <section id="liste" className="bg-[#F3CDD4] px-5 py-14 sm:px-8 sm:py-20">
         <div className="mx-auto max-w-2xl border border-[#7A263A]/35 bg-[#FFF6F5] px-5 py-8 text-center sm:px-10 sm:py-10">
-            <img src="/manus-storage/emelys-em-monogram-clean_234dd9a4.png" alt="ÉM" className="mx-auto mb-4 h-12 w-12 object-contain" />
+            <img src="/brand/emelys-em-monogram-clean.png" alt="ÉM" className="mx-auto mb-4 h-12 w-12 object-contain" />
             <p className="text-[0.6rem] tracking-[0.2em] text-[#7A263A]">LISTE PRIVÉE</p>
             <h2 className="mt-3 font-display text-5xl leading-[0.88] sm:text-6xl">Accès <em className="font-normal">prioritaire.</em></h2>
             <p className="mx-auto mt-4 max-w-lg font-display text-lg leading-snug">Lancement, disponibilité et premières pièces, avant tout le monde.</p>

@@ -11,6 +11,8 @@ import Home from "./pages/Home";
 import Inspiration from "./pages/Inspiration";
 import Socials from "./pages/Socials";
 
+const manusAuthEnabled = import.meta.env.VITE_MANUS_AUTH_ENABLED !== "false";
+
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -19,8 +21,8 @@ function Router() {
       <Route path={"/a-propos"} component={About} />
       <Route path={"/inspiration"} component={Inspiration} />
       <Route path={"/reseaux"} component={Socials} />
-      <Route path={"/compte"} component={Account} />
-      <Route path={"/admin"} component={Admin} />
+      {manusAuthEnabled && <Route path={"/compte"} component={Account} />}
+      {manusAuthEnabled && <Route path={"/admin"} component={Admin} />}
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
