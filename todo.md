@@ -115,3 +115,7 @@
 - [x] Document the external database, Resend and admin-auth requirements that must be supplied before the Vercel form can go live.
 - [ ] Connect the updated GitHub repository to Vercel, configure the external runtime values, and test the production waitlist before changing maisonemelys.com DNS.
 - [ ] Confirm the optimized Vercel logo assets can be included in a successful checkpoint without a large-file error.
+- [ ] Import the GitHub ÉMÉLYS repository into the connected Vercel account without deploying or assigning the custom domain yet.
+- [ ] Create and attach a free external Neon database to the Vercel ÉMÉLYS project before deploying the public waitlist.
+- [ ] Migrate the Vercel backend from the current MySQL/TiDB Drizzle dialect to Neon Postgres before using the newly connected `DATABASE_URL`.
+- [ ] Apply a fresh Postgres schema for the ÉMÉLYS waitlist and preserve the existing Manus database as the untouched historical source during migration.
