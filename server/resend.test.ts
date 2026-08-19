@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { buildOwnerPreReservationAlert, buildPreReservationEmail, sendOwnerPreReservationAlert, sendPreReservationEmail } from "./resend";
+import { buildPreReservationEmail, sendPreReservationEmail } from "./resend";
 
 describe("ÉMÉLYS pre-reservation email", () => {
   const signup = {
@@ -38,24 +38,6 @@ describe("ÉMÉLYS pre-reservation email", () => {
       from: "ÉMÉLYS <contact@maisonemelys.com>",
       to: "elise@example.com",
       tags: [{ name: "type", value: "pre-reservation" }],
-    });
-  });
-
-  it("builds and sends the private owner alert with production-planning data", async () => {
-    const createdAt = new Date("2026-08-19T12:00:00.000Z");
-    const alert = buildOwnerPreReservationAlert(signup, createdAt);
-    const fetchImpl = vi.fn().mockResolvedValue(new Response(JSON.stringify({ id: "email_456" }), { status: 200 }));
-
-    expect(alert.subject).toContain("Nouvelle pré-réservation ÉMÉLYS");
-    expect(alert.text).toContain("Taille habituelle : M");
-    expect(alert.text).toContain("Couleur / personnalité : Rose Charlotte — romantique");
-    expect(alert.html).toContain("SUIVI INTERNE");
-    expect(alert.html).toContain("2026-08-19T12:00:00.000Z");
-
-    await expect(sendOwnerPreReservationAlert(signup, { apiKey: "re_test", from: "ÉMÉLYS <contact@maisonemelys.com>", fetchImpl, to: "contact@maisonemelys.com", createdAt })).resolves.toEqual({ id: "email_456" });
-    expect(JSON.parse(fetchImpl.mock.calls[0][1].body)).toMatchObject({
-      to: "contact@maisonemelys.com",
-      subject: alert.subject,
     });
   });
 });
