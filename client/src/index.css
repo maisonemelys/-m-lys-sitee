@@ -15,12 +15,12 @@
 
 @layer base {
   * { box-sizing: border-box; }
-  html { background: #FAF7EA; }
+  html { background: #F7DAE7; }
   body {
     margin: 0;
     min-width: 320px;
-    background: #FAF7EA;
-    color: #6A4C59;
+    background: #F7DAE7;
+    color: #A55166;
     font-family: "DM Sans", Arial, sans-serif;
   }
   button, input { font: inherit; }
@@ -161,7 +161,7 @@
 
 @layer components {
   .emelys-paper {
-    background-color: #FCE3E7;
+    background-color: #F7DAE7;
     background-image:
       radial-gradient(circle at 12% 18%, rgb(255 255 255 / 38%) 0 1px, transparent 1.5px),
       radial-gradient(circle at 76% 48%, rgb(122 38 58 / 6%) 0 1px, transparent 1.5px),
