@@ -69,7 +69,7 @@ export default function SiteHeader() {
                   </div>
                 </div>
                 <div className="pt-12">
-                  <p className="font-brand text-5xl leading-none">ÉMÉLYS</p>
+                  <img src="/brand/emelys-logo-cygne.png" alt="ÉMÉLYS" className="h-10 w-auto object-contain sm:h-12" />
                   <p className="mt-3 text-[0.58rem] tracking-[0.17em] text-[#A55166]/70">LE CLICHÉ NOUS VA SI BIEN.</p>
                 </div>
               </aside>

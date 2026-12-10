@@ -21,10 +21,10 @@ describe("ÉMÉLYS pre-reservation email", () => {
     expect(email.html).toContain("@maison.emelys");
     expect(email.html).toContain("COMING SOON");
     expect(email.html).toContain("ÉMÉLYS — Le cliché nous va si bien.");
-    expect(email.html).toContain("emelys-isolated-wordmark-clean_41c54daa.png");
+    expect(email.html).toContain("emelys-logo-cygne.png");
     expect(email.html).toContain("emelys-em-monogram-clean_234dd9a4.png");
     expect(email.html).toContain("repeating-linear-gradient");
-    expect(email.html).toContain("border:1px dotted #D19AA8");
+    expect(email.html).toContain("border:1px dotted #D38C9D");
     expect(email.html).toContain("À OUVRIR AVEC PATIENCE");
     expect(email.html).toContain("width=\"72\" height=\"72\"");
   });
