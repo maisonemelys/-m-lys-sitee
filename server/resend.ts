@@ -5,9 +5,7 @@ type EmailConfig = { apiKey?: string; from?: string; fetchImpl?: FetchLike };
 export const OWNER_ALERT_EMAIL = "contact@maisonemelys.com";
 const publicSiteUrl = process.env.PUBLIC_SITE_URL?.replace(/\/$/, "");
 const WORDMARK_URL = `${publicSiteUrl ?? "https://www.maisonemelys.com"}/brand/emelys-logo-cygne.png`;
-const MONOGRAM_URL = publicSiteUrl
-  ? `${publicSiteUrl}/brand/emelys-em-monogram-clean.png`
-  : "https://emelyslaunch-d6dczbuv.manus.space/manus-storage/emelys-em-monogram-clean_234dd9a4.png";
+const MONOGRAM_URL = `${publicSiteUrl ?? "https://www.maisonemelys.com"}/brand/emelys-cachet-cire.png`;
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>'"]/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[character] ?? character);

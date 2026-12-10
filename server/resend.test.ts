@@ -22,7 +22,7 @@ describe("ÉMÉLYS pre-reservation email", () => {
     expect(email.html).toContain("COMING SOON");
     expect(email.html).toContain("ÉMÉLYS — Le cliché nous va si bien.");
     expect(email.html).toContain("emelys-logo-cygne.png");
-    expect(email.html).toContain("emelys-em-monogram-clean_234dd9a4.png");
+    expect(email.html).toContain("emelys-cachet-cire.png");
     expect(email.html).toContain("repeating-linear-gradient");
     expect(email.html).toContain("border:1px dotted #D38C9D");
     expect(email.html).toContain("À OUVRIR AVEC PATIENCE");
