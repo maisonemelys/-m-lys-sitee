@@ -6,7 +6,7 @@ describe("ÉMÉLYS pre-reservation email", () => {
     firstName: "Élise <3",
     email: "ELISE@EXAMPLE.COM",
     size: "M",
-    colorPersona: "Rose Charlotte — romantique",
+    colorPersona: "La Romantique",
   };
 
   it("creates a personalised and safely escaped message", () => {
@@ -48,7 +48,8 @@ describe("ÉMÉLYS pre-reservation email", () => {
   it("builds and sends the private production-planning alert to the maison", async () => {
     const alert = buildOwnerPreReservationAlert(signup, new Date("2026-08-19T12:00:00.000Z"));
     expect(alert.subject).toBe("Nouvelle pré-réservation ÉMÉLYS — Élise <3");
-    expect(alert.html).toContain("Rose Charlotte — romantique");
+    expect(alert.html).toContain("The First Confidence");
+    expect(alert.html).toContain("La Romantique");
     expect(alert.html).toContain("<strong>Taille :</strong> M");
 
     const fetchImpl = vi.fn().mockResolvedValue(new Response(JSON.stringify({ id: "owner_123" }), { status: 200 }));

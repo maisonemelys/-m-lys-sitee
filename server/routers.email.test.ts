@@ -29,7 +29,10 @@ const input = {
   firstName: "Élise",
   email: "elise@example.com",
   size: "M" as const,
-  colorPersona: "Rose Charlotte — romantique" as const,
+};
+const expectedStoredInput = {
+  ...input,
+  colorPersona: "La Romantique" as const,
 };
 
 describe("waitlist.join email delivery", () => {
@@ -40,8 +43,8 @@ describe("waitlist.join email delivery", () => {
     const caller = appRouter.createCaller({ user: null, req: {} as never, res: {} as never });
 
     await expect(caller.waitlist.join(input)).resolves.toEqual({ status: "created", emailStatus: "sent", ownerAlertStatus: "sent" });
-    expect(mocks.sendPreReservationEmail).toHaveBeenCalledWith(input);
-    expect(mocks.sendOwnerPreReservationAlert).toHaveBeenCalledWith(input);
+    expect(mocks.sendPreReservationEmail).toHaveBeenCalledWith(expectedStoredInput);
+    expect(mocks.sendOwnerPreReservationAlert).toHaveBeenCalledWith(expectedStoredInput);
   });
 
   it("does not send a second confirmation when an existing sign-up is updated", async () => {
@@ -56,14 +59,14 @@ describe("waitlist.join email delivery", () => {
   });
 
   it("renvoie uniquement l’invitation cliente lorsqu’une abonnée existante le demande", async () => {
-    mocks.prepareWaitlistConfirmationResend.mockResolvedValue({ status: "ready", input });
+    mocks.prepareWaitlistConfirmationResend.mockResolvedValue({ status: "ready", input: expectedStoredInput });
     mocks.sendPreReservationEmail.mockResolvedValue({ id: "email_789" });
     mocks.markWaitlistConfirmationResent.mockResolvedValue(undefined);
     mocks.sendOwnerPreReservationAlert.mockClear();
     const caller = appRouter.createCaller({ user: null, req: {} as never, res: {} as never });
 
     await expect(caller.waitlist.resendConfirmation({ email: input.email })).resolves.toEqual({ status: "sent" });
-    expect(mocks.sendPreReservationEmail).toHaveBeenCalledWith(input);
+    expect(mocks.sendPreReservationEmail).toHaveBeenCalledWith(expectedStoredInput);
     expect(mocks.markWaitlistConfirmationResent).toHaveBeenCalledWith(input.email);
     expect(mocks.sendOwnerPreReservationAlert).not.toHaveBeenCalled();
   });
@@ -78,7 +81,7 @@ describe("waitlist.join email delivery", () => {
   });
 
   it("n’installe aucun délai anti-spam lorsque le renvoi échoue", async () => {
-    mocks.prepareWaitlistConfirmationResend.mockResolvedValue({ status: "ready", input });
+    mocks.prepareWaitlistConfirmationResend.mockResolvedValue({ status: "ready", input: expectedStoredInput });
     mocks.sendPreReservationEmail.mockRejectedValue(new Error("provider unavailable"));
     mocks.markWaitlistConfirmationResent.mockClear();
     const caller = appRouter.createCaller({ user: null, req: {} as never, res: {} as never });
@@ -90,8 +93,8 @@ describe("waitlist.join email delivery", () => {
 
 describe("owner waitlist dashboard access", () => {
   it("returns the protected list and demand summaries to the owner", async () => {
-    const rows = [{ id: 1, firstName: "Élise", email: "elise@example.com", size: "M", colorPersona: "Rose Charlotte — romantique", createdAt: new Date() }];
-    const summary = { bySize: [{ label: "M", count: 1 }], byColorPersona: [{ label: "Rose Charlotte — romantique", count: 1 }] };
+    const rows = [{ id: 1, firstName: "Élise", email: "elise@example.com", size: "M", colorPersona: "La Romantique", createdAt: new Date() }];
+    const summary = { bySize: [{ label: "M", count: 1 }], byColorPersona: [{ label: "La Romantique", count: 1 }] };
     mocks.listWaitlistSignups.mockResolvedValue(rows);
     mocks.getWaitlistDemandSummary.mockResolvedValue(summary);
     const caller = appRouter.createCaller({

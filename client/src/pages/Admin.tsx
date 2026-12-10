@@ -85,7 +85,7 @@ export default function Admin() {
               {demandSummaryQuery.isLoading ? <p className="mt-3 text-sm text-[#A55166]/65">Calcul de la demande…</p> : demandSummary?.bySize.length ? <div className="mt-3 flex flex-wrap gap-2">{demandSummary.bySize.map((entry) => <span key={entry.label ?? "unknown"} className="border border-[#A55166]/18 bg-[#F7DAE7] px-3 py-2 text-sm"><strong className="font-display text-lg text-[#A55166]">{entry.count}</strong> {entry.label ?? "Non renseignée"}</span>)}</div> : <p className="mt-3 text-sm text-[#A55166]/65">Les premiers repères apparaîtront ici.</p>}
             </div>
             <div>
-              <p className="text-[0.62rem] tracking-[0.16em] text-[#A55166]">DEMANDE PAR PERSONNALITÉ / COULEUR</p>
+              <p className="text-[0.62rem] tracking-[0.16em] text-[#A55166]">COULEUR</p>
               {demandSummaryQuery.isLoading ? <p className="mt-3 text-sm text-[#A55166]/65">Calcul de la demande…</p> : demandSummary?.byColorPersona.length ? <div className="mt-3 flex flex-wrap gap-2">{demandSummary.byColorPersona.map((entry) => <span key={entry.label ?? "unknown"} className="border border-[#A55166]/18 bg-[#D38C9D]/60 px-3 py-2 text-sm"><strong className="font-display text-lg text-[#A55166]">{entry.count}</strong> {entry.label ?? "Non renseignée"}</span>)}</div> : <p className="mt-3 text-sm text-[#A55166]/65">Les premiers repères apparaîtront ici.</p>}
             </div>
           </div>
@@ -103,7 +103,7 @@ export default function Admin() {
             <div className="overflow-x-auto border-y border-[#A55166]/20">
               <table className="w-full min-w-[860px] text-left text-sm">
                 <thead className="border-b border-[#A55166]/20 text-xs tracking-[0.14em] text-[#A55166]/70">
-                  <tr><th className="px-4 py-4 font-medium">PRÉNOM</th><th className="px-4 py-4 font-medium">E-MAIL</th><th className="px-4 py-4 font-medium">TAILLE</th><th className="px-4 py-4 font-medium">PERSONNALITÉ / COULEUR</th><th className="px-4 py-4 font-medium">INSCRIPTION</th></tr>
+                  <tr><th className="px-4 py-4 font-medium">PRÉNOM</th><th className="px-4 py-4 font-medium">E-MAIL</th><th className="px-4 py-4 font-medium">TAILLE</th><th className="px-4 py-4 font-medium">COULEUR</th><th className="px-4 py-4 font-medium">INSCRIPTION</th></tr>
                 </thead>
                 <tbody>
                   {rows.map((row) => (

@@ -5,21 +5,12 @@ import { trpc } from "@/lib/trpc";
 import { FormEvent, useState } from "react";
 
 const sizes = ["XS", "S", "M", "L", "XL", "XXL"] as const;
-const colorPersonas = [
-  "Rose Charlotte — romantique",
-  "Rouge Samantha — audacieuse",
-  "Mauve Miranda — affirmée",
-  "Ivoire Carrie — iconique",
-] as const;
-
 type Size = (typeof sizes)[number];
-type ColorPersona = (typeof colorPersonas)[number];
 
 export default function Home() {
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
   const [size, setSize] = useState<Size>("M");
-  const [colorPersona, setColorPersona] = useState<ColorPersona>("Rose Charlotte — romantique");
   const [feedback, setFeedback] = useState("");
   const [resendEmail, setResendEmail] = useState("");
 
@@ -60,7 +51,7 @@ export default function Home() {
     event.preventDefault();
     setFeedback("");
     setResendEmail("");
-    joinWaitlist.mutate({ firstName, email, size, colorPersona });
+    joinWaitlist.mutate({ firstName, email, size });
   };
 
   return (
@@ -88,11 +79,18 @@ export default function Home() {
             <p className="text-[0.6rem] tracking-[0.2em] text-[#A55166]">LISTE PRIVÉE</p>
             <h2 className="mt-3 font-display text-5xl leading-[0.88] sm:text-6xl">Accès <em className="font-normal">prioritaire.</em></h2>
             <p className="mx-auto mt-4 max-w-lg font-display text-lg leading-snug">Lancement, disponibilité et premières pièces, avant tout le monde.</p>
+            <div className="mx-auto mt-5 inline-flex flex-wrap items-center justify-center gap-2.5 border-y border-[#A55166]/25 px-4 py-2 text-[0.62rem] tracking-[0.16em] text-[#A55166]">
+              <span>PEIGNOIR THE FIRST CONFIDENCE</span>
+              <span aria-hidden="true" className="text-[#A55166]/40">·</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-3 w-3 rounded-full border border-[#A55166]/45 bg-[#E4B7BE]" aria-hidden="true" />
+                <span>LA ROMANTIQUE</span>
+              </span>
+            </div>
 
             <form onSubmit={handleSubmit} className="mx-auto mt-8 grid max-w-xl gap-3 text-left sm:grid-cols-2">
               <label><span className="mb-1.5 block text-[0.62rem] tracking-[0.14em] text-[#A55166]">PRÉNOM</span><input type="text" value={firstName} onChange={(event) => setFirstName(event.target.value)} placeholder="Votre prénom" required autoComplete="given-name" className="min-h-12 w-full border border-[#A55166]/30 bg-white px-4 text-sm outline-none placeholder:text-[#A55166]/45 focus:border-[#A55166]" /></label>
               <label><span className="mb-1.5 block text-[0.62rem] tracking-[0.14em] text-[#A55166]">E-MAIL</span><input id="waitlist-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="votre@email.com" required autoComplete="email" className="min-h-12 w-full border border-[#A55166]/30 bg-white px-4 text-sm outline-none placeholder:text-[#A55166]/45 focus:border-[#A55166]" /></label>
-              <label className="sm:col-span-2"><span className="mb-1.5 block text-[0.62rem] tracking-[0.14em] text-[#A55166]">VOTRE COULEUR / PERSONNALITÉ</span><select value={colorPersona} onChange={(event) => setColorPersona(event.target.value as ColorPersona)} className="min-h-12 w-full border border-[#A55166]/30 bg-white px-4 text-sm outline-none focus:border-[#A55166]">{colorPersonas.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
               <label className="sm:col-span-2"><span className="mb-1.5 block text-[0.62rem] tracking-[0.14em] text-[#A55166]">TAILLE HABITUELLE</span><select value={size} onChange={(event) => setSize(event.target.value as Size)} className="min-h-12 w-full border border-[#A55166]/30 bg-white px-4 text-sm outline-none focus:border-[#A55166]">{sizes.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
               <button type="submit" disabled={joinWaitlist.isPending} className="sm:col-span-2 min-h-12 bg-[#A55166] px-6 text-sm text-[#E2B4C1] disabled:opacity-70">{joinWaitlist.isPending ? "UN INSTANT…" : "REJOINDRE LA LISTE PRIVÉE"}</button>
             </form>

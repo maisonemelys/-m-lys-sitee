@@ -17,7 +17,7 @@ export default function About() {
         <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-[0.8fr_1.2fr]">
           <p className="font-brand text-5xl text-[#A55166]">la maison</p>
           <div className="space-y-6 text-base leading-7 text-[#A55166]/80">
-            <p>Elle puise dans le glamour vintage, le Paris féminin, les années 80–2000, le ballet, le boudoir et les anciennes maisons françaises. Chaque référence est retenue pour sa grâce, jamais pour l’excès.</p>
+            <p>Elle puise dans le glamour vintage, le Paris féminin, les années 80–2000, le ballet, le boudoir, les anciennes maisons françaises et l’esprit de Sex and the City. Chaque référence est retenue pour sa grâce, jamais pour l’excès.</p>
             <p>ÉMÉLYS célèbre une femme douce sans être effacée, sensuelle sans chercher à séduire, élégante sans être minimaliste. Une femme qui s’habille pour elle-même, dans le calme de ses rituels.</p>
             <p className="border-l-2 border-[#A55166] pl-5 font-display text-2xl leading-tight text-[#A55166]">Une maison se construit, loin du bruit, avec patience.</p>
           </div>

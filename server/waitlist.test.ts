@@ -5,10 +5,10 @@ import { createWaitlistCsv } from "./waitlist";
 describe("createWaitlistCsv", () => {
   it("creates a CSV with a clear header and ISO dates", () => {
     const csv = createWaitlistCsv([
-      { firstName: "Élise", email: "bonjour@emelys.fr", size: "M", colorPersona: "Rose Charlotte — romantique", createdAt: new Date("2026-08-18T12:00:00.000Z") },
+      { firstName: "Élise", email: "bonjour@emelys.fr", size: "M", colorPersona: "La Romantique", createdAt: new Date("2026-08-18T12:00:00.000Z") },
     ]);
 
-    expect(csv).toContain("prenom,email,taille,personnalite_couleur,inscrit_le");
+    expect(csv).toContain("prenom,email,taille,couleur,inscrit_le");
     expect(csv).toContain("\"Élise\"");
     expect(csv).toContain("\"bonjour@emelys.fr\"");
     expect(csv).toContain("2026-08-18T12:00:00.000Z");
@@ -41,13 +41,13 @@ describe("waitlist.join", () => {
   it("rejects an invalid email before writing anything", async () => {
     const caller = appRouter.createCaller({ user: null, req: {} as never, res: {} as never });
 
-    await expect(caller.waitlist.join({ firstName: "Élise", email: "adresse-invalide", size: "M", colorPersona: "Rose Charlotte — romantique" })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    await expect(caller.waitlist.join({ firstName: "Élise", email: "adresse-invalide", size: "M" })).rejects.toMatchObject({ code: "BAD_REQUEST" });
   });
 
   it("requires a first name before recording a pre-reservation", async () => {
     const caller = appRouter.createCaller({ user: null, req: {} as never, res: {} as never });
 
-    await expect(caller.waitlist.join({ firstName: "", email: "bonjour@emelys.fr", size: "M", colorPersona: "Rose Charlotte — romantique" })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    await expect(caller.waitlist.join({ firstName: "", email: "bonjour@emelys.fr", size: "M" })).rejects.toMatchObject({ code: "BAD_REQUEST" });
   });
 });
 

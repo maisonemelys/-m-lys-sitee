@@ -7,6 +7,8 @@ import { systemRouter } from "./_core/systemRouter.js";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc.js";
 import { sendOwnerPreReservationAlert, sendPreReservationEmail } from "./resend.js";
 
+export const LAUNCH_COLOR = "La Romantique" as const;
+
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
   system: systemRouter,
@@ -27,16 +29,16 @@ export const appRouter = router({
         firstName: z.string().trim().min(1, "Veuillez saisir votre prénom.").max(120),
         email: z.string().trim().email("Veuillez saisir une adresse e-mail valide."),
         size: z.enum(["XS", "S", "M", "L", "XL", "XXL"]),
-        colorPersona: z.enum(["Rose Charlotte — romantique", "Rouge Samantha — audacieuse", "Mauve Miranda — affirmée", "Ivoire Carrie — iconique"]),
       }))
       .mutation(async ({ input }) => {
-        const signup = await createWaitlistSignup(input);
+        const signupInput = { ...input, colorPersona: LAUNCH_COLOR };
+        const signup = await createWaitlistSignup(signupInput);
         let emailStatus: "sent" | "unavailable" | "not-applicable" = "not-applicable";
         let ownerAlertStatus: "sent" | "unavailable" | "not-applicable" = "not-applicable";
 
         if (signup.status === "created") {
           try {
-            await sendPreReservationEmail(input);
+            await sendPreReservationEmail(signupInput);
             emailStatus = "sent";
           } catch (error) {
             emailStatus = "unavailable";
@@ -44,7 +46,7 @@ export const appRouter = router({
           }
 
           try {
-            await sendOwnerPreReservationAlert(input);
+            await sendOwnerPreReservationAlert(signupInput);
             ownerAlertStatus = "sent";
           } catch (error) {
             ownerAlertStatus = "unavailable";

@@ -11,7 +11,7 @@ function csvCell(value: string) {
 }
 
 export function formatWaitlistCsv(rows: WaitlistCsvRow[]) {
-  const header = "prenom,email,taille,personnalite_couleur,inscrit_le";
+  const header = "prenom,email,taille,couleur,inscrit_le";
   const lines = rows.map(({ firstName, email, size, colorPersona, createdAt }) => [
     csvCell(firstName ?? ""),
     csvCell(email),

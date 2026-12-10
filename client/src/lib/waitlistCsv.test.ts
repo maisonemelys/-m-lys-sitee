@@ -8,14 +8,14 @@ describe("formatWaitlistCsv", () => {
         firstName: "Élise \"Lou\"",
         email: "elise@example.com",
         size: "XL",
-        colorPersona: "Mauve Miranda — affirmée",
+        colorPersona: "La Romantique",
         createdAt: new Date("2026-08-18T12:00:00.000Z"),
       },
     ]);
 
     expect(csv).toBe([
-      "prenom,email,taille,personnalite_couleur,inscrit_le",
-      "\"Élise \"\"Lou\"\"\",\"elise@example.com\",\"XL\",\"Mauve Miranda — affirmée\",\"2026-08-18T12:00:00.000Z\"",
+      "prenom,email,taille,couleur,inscrit_le",
+      "\"Élise \"\"Lou\"\"\",\"elise@example.com\",\"XL\",\"La Romantique\",\"2026-08-18T12:00:00.000Z\"",
     ].join("\n"));
   });
 });
